@@ -10,8 +10,8 @@ body {
 
     grid-template-areas:
         "menu ghz stats"
-        "cpu cpu sidebar"
-        "controls controls sidebar";
+        "cpu cpu shop"
+        "controls controls shop";
 
     height: 100vh;
     padding: 15px;
