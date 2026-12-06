@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap");
- 
+
 :root {
     --felt: #2a6b4c;
     --felt-dark: #1d4d36;
@@ -16,6 +16,10 @@
     --edge: #0f1a1a;
 }
 
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: "Pixelify Sans", monospace;
@@ -23,6 +27,16 @@ body {
     background:
         repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.07) 0 2px, transparent 2px 4px),
         var(--felt);
+}
+
+h1,
+h2 {
+    margin: 0;
+    font-weight: 700;
+}
+
+button {
+    font-family: inherit;
 }
 
 #game {
@@ -80,12 +94,29 @@ body {
     height: 60px;
 }
 
-#ghzDisplay {
+#btcDisplay,
+#ghzDisplay,
+#statsDisplay {
     background: var(--panel);
     border: 3px solid var(--edge);
     border-radius: 12px;
     box-shadow: 0 6px 0 var(--edge);
     color: #fff;
+}
+
+#btcDisplay {
+    grid-area: btc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+}
+
+#btcDisplay strong {
+    font-size: 1.6rem;
+    color: var(--orange);
 }
 
 #ghzDisplay {
@@ -108,6 +139,21 @@ body {
     padding: 6px 18px;
     border-radius: 6px;
     font-size: 2.6rem;
+}
+
+#statsDisplay h2 {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-left: 3px solid var(--panel-dark);
+    border-right: 3px solid var(--panel-dark);
+    font-size: 2.2rem;
+    color: var(--orange);
+}
+
+#statsDisplay h2:first-child {
+    color: #ff8a80;
 }
 
 #shop {
