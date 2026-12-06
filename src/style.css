@@ -115,7 +115,23 @@ body {
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     gap: 15px;
+}
+
+#shop h2 {
+    font-size: 3rem;
+    margin: 0;
+}
+
+#shopItems {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#shopCategories {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
 }
