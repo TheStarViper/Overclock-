@@ -52,10 +52,6 @@ body {
     gap: 15px;
 }
 
-#ghzDisplay {
-    grid-area: ghz;
-}
-
 #cpu {
     grid-area: cpu;
 
@@ -82,4 +78,34 @@ body {
 #controls button {
     width: 150px;
     height: 60px;
+}
+
+#ghzDisplay {
+    background: var(--panel);
+    border: 3px solid var(--edge);
+    border-radius: 12px;
+    box-shadow: 0 6px 0 var(--edge);
+    color: #fff;
+}
+
+#ghzDisplay {
+    grid-area: ghz;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+#ghzDisplay h1 {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 2rem;
+}
+
+#ghz {
+    background: var(--blue);
+    padding: 6px 18px;
+    border-radius: 6px;
+    font-size: 2.6rem;
 }
