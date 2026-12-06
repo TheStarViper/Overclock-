@@ -1,0 +1,62 @@
+body {
+    margin: 0;
+}
+
+#game {
+    display: grid;
+
+    grid-template-columns: 1fr 2.5fr 2fr;
+    grid-template-rows: 90px 1fr 100px;
+
+    grid-template-areas:
+        "menu ghz stats"
+        "cpu cpu sidebar"
+        "controls controls sidebar";
+
+    height: 100vh;
+    padding: 15px;
+    gap: 15px;
+    box-sizing: border-box;
+}
+
+#statsDisplay {
+    grid-area: stats;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+}
+
+#ghzDisplay {
+    grid-area: ghz;
+}
+
+#cpu {
+    grid-area: cpu;
+
+    width: 250px;
+    aspect-ratio: 1 / 1;
+
+    place-self: center;
+    border: 2px solid black;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#controls {
+    grid-area: controls;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#controls button {
+    width: 150px;
+    height: 60px;
+}
