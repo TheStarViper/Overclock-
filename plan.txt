@@ -1,0 +1,50 @@
+game idea:
+win by overclocking cpu to 11ghz and maintaining for 15s
+you can mine like bitcoin with the cpu
+more bitcoin with more speed
+more upgrades for more bitcoin
+require more cooling for 11ghz 
+
+
+
+
+
+
+cooler upgrades:
+air cooling
+120mm aio
+360mm aio
+liquid nitrogen
+liquid helium
+carbonite cooler
+neptunium heatsink
+interdimensional heatsink 
+
+interface upgrades:
+toothpaste
+thermal paste
+diamond thermal paste
+liquid metal
+
+cpu upgrades:
+bintel i3 4300
+bintel i5 9700
+bintel i7
+bintel i9
+piezen 5
+piezen 7
+piezen 9
+threadfixer 6000
+threadfixer 7000
+threadfixer 8000
+threadfixer 9000
+threadfixer 99999
+
+mining upgrades speed:
+
+mining upgrade efficiency: (kinda like factorio productivity module):
+
+unstable overdriver: (higher max overclock at the cost of glitching and higher temperature variances and random ghz changes + power outages)
+
+maybes:
+contracts to hit a certain ghz in a certain amount of time and if you dont hit it you get into debt but if you do hit it you get hella monies 
