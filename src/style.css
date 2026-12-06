@@ -32,7 +32,7 @@ body {
     grid-template-rows: 90px 1fr 100px;
 
     grid-template-areas:
-        "menu ghz stats"
+        "ghz ghz stats"
         "cpu cpu shop"
         "controls controls shop";
 
@@ -47,7 +47,7 @@ body {
 
     display: flex;
     flex-direction: row;
-    justify-content: flex-end;
+    justify-content: center;
     align-items: center;
     gap: 15px;
 }
@@ -108,4 +108,14 @@ body {
     padding: 6px 18px;
     border-radius: 6px;
     font-size: 2.6rem;
+}
+
+#shop {
+    grid-area: shop;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
 }
