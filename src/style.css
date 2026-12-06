@@ -9,14 +9,13 @@ body {
     grid-template-rows: 90px 1fr 100px;
 
     grid-template-areas:
-        "menu ghz stats"
+        "ghz ghz stats"
         "cpu cpu shop"
         "controls controls shop";
 
     height: 100vh;
     padding: 15px;
-    gap: 15px;
-    box-sizing: border-box;
+    gap: 15px;  
 }
 
 #statsDisplay {
@@ -24,20 +23,30 @@ body {
 
     display: flex;
     flex-direction: row;
-    justify-content: flex-end;
-    align-items: center;
+    justify-content: center;
     gap: 15px;
 }
 
 #ghzDisplay {
+    display: flex;
+    justify-content: center;
     grid-area: ghz;
+}
+
+#shop {
+    grid-area: shop;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 #cpu {
     grid-area: cpu;
 
     width: 250px;
-    aspect-ratio: 1 / 1;
+    height: 250px;
 
     place-self: center;
     border: 2px solid black;
@@ -53,7 +62,6 @@ body {
 
     display: flex;
     justify-content: center;
-    align-items: center;
 }
 
 #controls button {
