@@ -93,8 +93,8 @@ button {
     width: 240px;
     height: 80px;
     margin-bottom: 5%;
-    border-top: 3px solid var(--edge);
-    border-bottom: 3px solid var(--edge);
+    border-top: 4px solid var(--edge);
+    border-bottom: 4px solid var(--edge);
     color: #fff;
     font-size: 1.8rem;
     cursor: pointer;
@@ -110,17 +110,17 @@ button {
 }
 
 #decreaseSpeed {
-    border-left: 3px solid var(--edge);
+    border-left: 4px solid var(--edge);
     background: var(--blue);
     border-radius: 8px 0 0 8px;
-    border-right: 2px solid var(--edge);
+    border-right: 3px solid var(--edge);
 }
 
 #increaseSpeed {
-    border-right: 3px solid var(--edge);
+    border-right: 4px solid var(--edge);
     background: var(--red);
     border-radius: 0 8px 8px 0;
-    border-left: 2px solid var(--edge);
+    border-left: 3px solid var(--edge);
 }
 
 #btcDisplay,
