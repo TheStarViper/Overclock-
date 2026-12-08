@@ -168,6 +168,7 @@ button {
     padding: 6px 18px;
     border-radius: 6px;
     font-size: 2.6rem;
+    font-weight: 100;
 }
 
 #statsDisplay h2 {
@@ -185,28 +186,3 @@ button {
     color: #ff8a80;
 }
 
-#shop {
-    grid-area: shop;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-}
-
-#shop h2 {
-    font-size: 3rem;
-    margin: 0;
-}
-
-#shopItems {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-#shopCategories {
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-}
