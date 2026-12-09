@@ -40,11 +40,19 @@ button {
     font-family: inherit;
 }
 
+#bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
 #game {
     display: grid;
-
-    grid-template-columns: 1fr 2.5fr 2fr;
-    grid-template-rows: 90px 1fr 100px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr) minmax(0, 2fr);
+    grid-template-rows: 90px minmax(0, 1fr) 100px;
 
     grid-template-areas:
         "ghz ghz stats"
@@ -52,6 +60,7 @@ button {
         "controls controls shop";
 
     height: 100vh;
+    height: 100dvh;
     padding: 15px;
     gap: 15px;
     box-sizing: border-box;
@@ -64,22 +73,26 @@ button {
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 15px;
+    gap: 0;
 }
+
+#increaseSpeed img { transform: scaleX(-1); }
 
 #cpu {
     grid-area: cpu;
 
-    width: 250px;
+    width: 300px;
     aspect-ratio: 1 / 1;
 
     place-self: center;
-    border: 2px solid black;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
+    image-rendering: pixelated;
+    user-select: none;
 }
 
 
@@ -91,16 +104,27 @@ button {
 }
 
 #controls button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 240px;
     height: 80px;
-    margin-bottom: 5%;
+    padding: 0;
     border-top: 4px solid var(--edge);
     border-bottom: 4px solid var(--edge);
     color: #fff;
-    font-size: 1.8rem;
     cursor: pointer;
     box-shadow: 0 6px 0 var(--edge);
 }
+
+#controls button svg {
+    display: block;
+    width: 36px;
+    height: 36px;
+    fill: currentColor;
+    shape-rendering: crispEdges;
+}
+
 #controls button:hover {
     filter:brightness(.75);
 }
@@ -171,16 +195,17 @@ button {
     font-size: 2.6rem;
     font-weight: 100;
 }
-
 #statsDisplay h2 {
     flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
-    border-left: 3px solid var(--panel-dark);
-    border-right: 3px solid var(--panel-dark);
     font-size: 2.2rem;
     color: var(--orange);
+}
+
+#statsDisplay h2 + h2 {
+    border-left: 3px solid var(--panel-dark);
 }
 
 #statsDisplay h2:first-child {
@@ -207,6 +232,10 @@ button {
     color: #fff;
     font-size: 1.8rem;
     letter-spacing: 2px;
+}
+
+#shopCategories:empty {
+    display: none;
 }
 
 #shopItems {

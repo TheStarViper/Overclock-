@@ -44,7 +44,7 @@ const shopData = {
     },
 };
 
-let cash = 99999999;
+let cash = 0;
 const levels = Object.fromEntries(Object.keys(shopData).map((key) => [key, 0]));
 
 const shopItems = document.getElementById("shopItems");
