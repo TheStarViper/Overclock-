@@ -16,7 +16,10 @@
             <h1><span id="ghz">0</span> GHz</h1>
         </div>
 
-        <img id="cpu" src="assets/img/cpu.svg" draggable="false">
+        <div id="cpuArea">
+            <img id="cpu" src="assets/img/cpu.svg" draggable="false">
+            <div id="perSecond">$0/s</div>
+        </div>
 
         <div id="controls">
             <button id="decreaseSpeed">
@@ -40,7 +43,7 @@
 
     </main>
 
-    <script src="js/main.mjs"></script>
+    <script type="module" src="js/main.mjs"></script>
     <script type="module" src="js/clock.mjs"></script>
     <script type="module" src="js/effects.mjs"></script>
 

@@ -88,23 +88,43 @@ button {
 
 #increaseSpeed img { transform: scaleX(-1); }
 
-#cpu {
+#cpuArea {
     grid-area: cpu;
-
-    width: 300px;
-    aspect-ratio: 1 / 1;
-
     place-self: center;
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-
-    image-rendering: pixelated;
-    user-select: none;
+    gap: 20px;
 }
 
+#cpu {
+    width: 300px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+#perSecond {
+    font-size: 1.8rem;
+    color: var(--orange);
+    background: var(--felt-dark);
+    padding: 6px 18px;
+    border-radius: 8px;
+}
+
+.clickMoney {
+    position: fixed;
+    color: var(--orange);
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 0 var(--edge);
+    pointer-events: none;
+    z-index: 10;
+}
 
 #controls {
     grid-area: controls;

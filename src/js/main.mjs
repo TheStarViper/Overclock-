@@ -1,4 +1,3 @@
-// [name, cost]
 const shopData = {
     cooler: {
         icon: "images/cooler.png",
@@ -131,12 +130,27 @@ shopItems.addEventListener("click", (event) => {
     if (row) buy(row.dataset.category);
 });
 
-setInterval(() => {
+const perSecondEl = document.getElementById("perSecond");
+
+function moneyPerSecond() {
     const ghz = parseFloat(document.getElementById("ghz").textContent) || 0;
-    cash += ghz * ghz * 0.6 * 0.25;
+    return ghz * ghz * 0.6;
+}
+
+function showPerSecond() {
+    const text = moneyPerSecond().toLocaleString(undefined, {
+        maximumFractionDigits: 2,
+    });
+    perSecondEl.textContent = "$" + text + "/s";
+}
+
+setInterval(() => {
+    cash += moneyPerSecond() * 0.25;
     showCash();
+    showPerSecond();
     updateAffordability();
 }, 250);
 
 showShop();
 showCash();
+showPerSecond();

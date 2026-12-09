@@ -25,40 +25,9 @@ if (calm) {
     );
 }
 
-function hit() {
-    cpu.animate(
-        [{ filter: "brightness(2)" }, { filter: "brightness(1)" }],
-        { duration: 250, composite: "add" }
-    );
-    cpu.animate(
-        { transform: ["translate(0, 0)", "translate(-4px, 2px)", "translate(4px, -2px)", "translate(0, 0)"] },
-        { duration: 150 }
-    );
-}
-
-function ripple() {
-    const box = cpu.getBoundingClientRect();
-
-    for (const delay of [0, 120]) {
-        const ring = document.createElement("div");
-        ring.className = "ripple";
-        ring.style.left = box.left + box.width / 2 + "px";
-        ring.style.top = box.top + box.height / 2 + "px";
-        document.body.append(ring);
-
-        const grow = ring.animate(
-            [
-                { width: "80px", height: "80px", opacity: 1 },
-                { width: "640px", height: "640px", opacity: 0 },
-            ],
-            { duration: 900, delay, easing: "ease-out", fill: "backwards" }
-        );
-        grow.onfinish = () => ring.remove();
-    }
-}
-
 cpu.addEventListener("pointerdown", () => {
     ripple();
+    hit();
 });
 
 setInterval(() => {
