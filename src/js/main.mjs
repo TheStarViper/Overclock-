@@ -133,7 +133,7 @@ shopItems.addEventListener("click", (event) => {
 
 setInterval(() => {
     const ghz = parseFloat(document.getElementById("ghz").textContent) || 0;
-    cash += ghz * ghz * 0.5 * 0.25;
+    cash += ghz * ghz * 0.6 * 0.25;
     showCash();
     updateAffordability();
 }, 250);

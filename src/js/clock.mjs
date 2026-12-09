@@ -1,6 +1,6 @@
 const MAX_GHZ = 11;
 const STEP = 0.2;
-const TICK_MS = 5;
+const TICK_MS = 2;
 
 const ghzEl = document.getElementById("ghz");
 
