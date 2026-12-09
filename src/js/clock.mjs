@@ -31,3 +31,5 @@ document.addEventListener("keydown", (event) => {
 
 setInterval(tick, TICK_MS);
 tick();
+
+export { ghz, MAX_GHZ };
