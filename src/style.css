@@ -1,12 +1,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap");
 
 :root {
+    --radius: 8px;
     --felt: #2a6b4c;
     --felt-dark: #1d4d36;
     --panel: #29343d;
     --panel-dark: #131c22;
     --ink: #232d33;
-    --cream: #f5ecd9;
+    --cream: #ebe9e6;
     --stone: #d6cfbf;
     --orange: #ffb02e;
     --red: #c9343f;
@@ -186,3 +187,130 @@ button {
     color: #ff8a80;
 }
 
+#shop {
+    grid-area: shop;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+
+    padding: 18px;
+    background: var(--panel);
+    border: 3px solid var(--edge);
+    border-radius: 14px;
+    box-shadow: 0 6px 0 var(--edge);
+}
+
+#shop h2 {
+    text-align: center;
+    color: #fff;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+}
+
+#shopItems {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 4px;
+}
+
+.upgradeRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 10px 12px;
+
+    background: var(--cream);
+    border: 3px solid var(--edge);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.upgradeRow:hover {
+    transform: translateY(-2px);
+}
+
+.upgradeRow.maxed {
+    cursor: default;
+}
+
+.upgradeRow.maxed:hover {
+    transform: none;
+}
+
+.upgradeIcon {
+    flex: 0 0 52px;
+    height: 52px;
+
+    background-color: var(--stone);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 80%;
+    image-rendering: pixelated;
+    border: 3px solid var(--edge);
+    border-radius: var(--radius);
+}
+
+.upgradeInfo {
+    flex: 0 0 105px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.upgradePrice {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--red);
+}
+
+.upgradeRow.affordable .upgradePrice {
+    color: var(--green);
+}
+
+.upgradeRow.maxed .upgradePrice {
+    color: var(--ink);
+}
+
+.upgradeName {
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.upgradeTiers {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 3px;
+}
+
+.tier {
+    flex: none;
+    width: calc((100% - 3px * (var(--max) - 1)) / var(--max));
+    height: 40px;
+
+    background: #b9b2a2;
+    border-radius: 3px;
+    transform: skewX(-18deg);
+}
+
+.tier.next {
+    background: #8a8574;
+}
+
+.tier.owned {
+    background: var(--c);
+}

@@ -1,62 +1,142 @@
+// [name, cost]
 const shopData = {
     cooler: {
-        label: "Coolers",
+        icon: "images/cooler.png",
         items: [
-            ["Air Cooling", 1],
-            ["120mm AIO", 1],
-            ["360mm AIO", 1],
-            ["Liquid Nitrogen", 1],
-            ["Liquid Helium", 1],
-            ["Carbonite Cooler", 1],
-            ["Neptunium Heatsink", 1],
-            ["Interdimensional Heatsink", 1],
+            ["Air Cooling", 20],
+            ["120mm AIO", 80],
+            ["360mm AIO", 400],
+            ["Liquid Nitrogen", 2000],
+            ["Liquid Helium", 8000],
+            ["Carbonite Cooler", 30000],
+            ["Neptunium Heatsink", 100000],
+            ["Interdimensional Heatsink", 500000],
         ],
     },
     interface: {
-        label: "Interface",
+        icon: "images/interface.png",
         items: [
-            ["Toothpaste", 1],
-            ["Thermal Paste", 1],
-            ["Diamond Thermal Paste", 1],
-            ["Liquid Metal", 1],
+            ["Toothpaste", 15],
+            ["Thermal Paste", 300],
+            ["Diamond Thermal Paste", 2500],
+            ["Liquid Metal", 20000],
+            ["Graphene Pad", 80000],
+            ["Plasma Film", 400000],
+            ["Singularity Gel", 2000000],
         ],
     },
     cpu: {
-        label: "CPUs",
+        icon: "images/cpu.png",
         items: [
-            ["Bintel i3 4300", 1],
-            ["Bintel i5 9700", 1],
-            ["Bintel i7", 1],
-            ["Bintel i9", 1],
-            ["Piezen 5", 1],
-            ["Piezen 7", 1],
-            ["Piezen 9", 1],
-            ["Threadfixer 6000", 1],
-            ["Threadfixer 7000", 1],
-            ["Threadfixer 8000", 1],
-            ["Threadfixer 9000", 1],
-            ["Threadfixer 99999", 1],
+            ["Bintel i3 4300", 100],
+            ["Bintel i5 9700", 400],
+            ["Bintel i7", 1200],
+            ["Bintel i9", 3000],
+            ["Piezen 5", 8000],
+            ["Piezen 7", 20000],
+            ["Piezen 9", 50000],
+            ["Threadfixer 6000", 120000],
+            ["Threadfixer 7000", 300000],
+            ["Threadfixer 8000", 800000],
+            ["Threadfixer 9000", 2000000],
+            ["Threadfixer 99999", 5000000],
         ],
     },
 };
 
-function showShop(category) {
-    document.getElementById("shopCategories").innerHTML = Object.entries(shopData).map(([key, data]) => {
-        return `<button class="shopCategory" data-category="${key}">${data.label}</button>`;
-    }).join("");
+let cash = 1012213123231;
+const levels = Object.fromEntries(Object.keys(shopData).map((key) => [key, 0]));
 
-    document.getElementById("shopItems").innerHTML = shopData[category].items.map(([name, cost]) => {
-        return `<button class="upgrade">${name} Cost: ${cost}</button>`;
-    }).join("");
+const shopItems = document.getElementById("shopItems");
+const cashEl = document.getElementById("cash");
+
+const BLUE = [21, 101, 184];
+const RED = [201, 52, 63];
+
+function tierColor(i, count) {
+    const t = count > 1 ? i / (count - 1) : 0;
+    const [r, g, b] = BLUE.map((c, k) => Math.round(c + (RED[k] - c) * t));
+    return `rgb(${r} ${g} ${b})`;
 }
 
-document.getElementById("shopCategories").addEventListener("click", (event) => {
-    const Category = event.target.closest(".shopCategory");
-    if (Category) {
-        showShop(Category.dataset.category);
-    }
+const maxTiers = Math.max(
+    ...Object.values(shopData).map((data) => data.items.length)
+);
+shopItems.style.setProperty("--max", maxTiers);
+
+function showShop() {
+    shopItems.innerHTML = Object.entries(shopData)
+        .map(([key, data]) => {
+            const level = levels[key];
+            const count = data.items.length;
+            const maxed = level >= count;
+            const [name, cost] = maxed ? ["Maxed out", 0] : data.items[level];
+
+            const tiers = data.items
+                .map(([tierName], i) => {
+                    const state =
+                        i < level ? " owned" : i === level ? " next" : "";
+                    return `<span class="tier${state}" style="--c:${tierColor(
+                        i,
+                        count
+                    )}" title="${tierName}"></span>`;
+                })
+                .join("");
+
+            return `
+            <button class="upgradeRow${
+                maxed ? " maxed" : ""
+            }" data-category="${key}">
+                <span class="upgradeIcon" style="background-image:url('${
+                    data.icon
+                }')"></span>
+                <span class="upgradeInfo">
+                    <span class="upgradePrice">${
+                        maxed ? "MAX" : "$" + cost.toLocaleString()
+                    }</span>
+                    <span class="upgradeName">${name}</span>
+                </span>
+                <span class="upgradeTiers">${tiers}</span>
+            </button>`;
+        })
+        .join("");
+
+    updateAffordability();
+}
+
+function updateAffordability() {
+    shopItems.querySelectorAll(".upgradeRow").forEach((row) => {
+        const key = row.dataset.category;
+        const next = shopData[key].items[levels[key]];
+        row.classList.toggle("affordable", Boolean(next) && cash >= next[1]);
+    });
+}
+
+function buy(key) {
+    const next = shopData[key].items[levels[key]];
+    if (!next || cash < next[1]) return;
+
+    cash -= next[1];
+    levels[key]++;
+    showShop();
+    showCash();
+}
+
+function showCash() {
+    cashEl.textContent = Math.floor(cash).toLocaleString();
+}
+
+shopItems.addEventListener("click", (event) => {
+    const row = event.target.closest(".upgradeRow");
+    if (row) buy(row.dataset.category);
 });
 
-showShop("cooler");
+setInterval(() => {
+    const ghz = parseFloat(document.getElementById("ghz").textContent) || 0;
+    cash += ghz * ghz * 0.5 * 0.25;
+    showCash();
+    updateAffordability();
+}, 250);
 
-showShop("cooler");
+showShop();
+showCash();
