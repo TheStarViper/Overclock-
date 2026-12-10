@@ -2,43 +2,43 @@ const shopData = {
     cooler: {
         icon: "images/cooler.png",
         items: [
-            ["Air Cooling", 20],
-            ["120mm AIO", 80],
-            ["360mm AIO", 400],
-            ["Liquid Nitrogen", 2000],
-            ["Liquid Helium", 8000],
-            ["Carbonite Cooler", 30000],
-            ["Neptunium Heatsink", 100000],
-            ["Interdimensional Heatsink", 500000],
+            ["Air Cooling", 800],
+            ["120mm AIO", 3500],
+            ["360mm AIO", 17000],
+            ["Liquid Nitrogen", 85000],
+            ["Liquid Helium", 350000],
+            ["Carbonite Cooler", 1250000],
+            ["Neptunium Heatsink", 4000000],
+            ["Interdimensional Heatsink", 20000000],
         ],
     },
     interface: {
         icon: "images/interface.png",
         items: [
-            ["Toothpaste", 15],
-            ["Thermal Paste", 300],
-            ["Diamond Thermal Paste", 2500],
-            ["Liquid Metal", 20000],
-            ["Graphene Pad", 80000],
-            ["Plasma Film", 400000],
-            ["Singularity Gel", 2000000],
+            ["Toothpaste", 600],
+            ["Thermal Paste", 12500],
+            ["Diamond Thermal Paste", 100000],
+            ["Liquid Metal", 850000],
+            ["Graphene Pad", 3500000],
+            ["Plasma Film", 17000000],
+            ["Singularity Gel", 85000000],
         ],
     },
     cpu: {
         icon: "images/cpu.png",
         items: [
-            ["Bintel i3 4300", 100],
-            ["Bintel i5 9700", 400],
-            ["Bintel i7", 1200],
-            ["Bintel i9", 3000],
-            ["Piezen 5", 8000],
-            ["Piezen 7", 20000],
-            ["Piezen 9", 50000],
-            ["Threadfixer 6000", 120000],
-            ["Threadfixer 7000", 300000],
-            ["Threadfixer 8000", 800000],
-            ["Threadfixer 9000", 2000000],
-            ["Threadfixer 99999", 5000000],
+            ["Bintel i3 4300", 4000],
+            ["Bintel i5 9700", 17000],
+            ["Bintel i7", 50000],
+            ["Bintel i9", 125000],
+            ["Piezen 5", 350000],
+            ["Piezen 7", 850000],
+            ["Piezen 9", 2000000],
+            ["Threadfixer 6000", 5000000],
+            ["Threadfixer 7000", 12500000],
+            ["Threadfixer 8000", 35000000],
+            ["Threadfixer 9000", 85000000],
+            ["Threadfixer 99999", 200000000],
         ],
     },
 };
@@ -134,22 +134,20 @@ const perSecondEl = document.getElementById("perSecond");
 
 function moneyPerSecond() {
     const ghz = parseFloat(document.getElementById("ghz").textContent) || 0;
-    return ghz * ghz * 0.6;
+    return Math.floor(ghz * ghz * 25 + 0.000001);
 }
 
 function showPerSecond() {
-    const text = moneyPerSecond().toLocaleString(undefined, {
-        maximumFractionDigits: 2,
-    });
-    perSecondEl.textContent = "$" + text + "/s";
+    perSecondEl.textContent =
+        "$" + moneyPerSecond().toLocaleString() + "/s";
 }
-
 setInterval(() => {
-    cash += moneyPerSecond() * 0.25;
+    cash += moneyPerSecond();
+
     showCash();
     showPerSecond();
     updateAffordability();
-}, 250);
+}, 1000);
 
 showShop();
 showCash();
