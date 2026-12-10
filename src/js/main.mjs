@@ -80,6 +80,14 @@ const HEAT_PER_GHZ2 = 6;
 const BASE_COOLING = 0.9;
 const BASE_INTERFACE = 1;
 const TEMP_RESPONSE = 0.25;
+const MAX_TEMP = 100;
+const WARN_START = 80;
+const MELTDOWN_SECONDS = 10;
+let meltdown = null;
+
+const heatOverlay = document.getElementById("heatOverlay");
+const meltdownWarning = document.getElementById("meltdownWarning");
+const meltdownCount = document.getElementById("meltdownCount");
 
 let temperature = AMBIENT;
 
@@ -219,10 +227,30 @@ function showTemperature() {
     temperatureEl.textContent = Math.round(temperature);
 }
 
-function checkGameOver() {
-    if (temperature >= 100) {
-        dead = true;
-        document.getElementById("gameOver").hidden = false;
+function checkGameOver(dt) {
+    const heat = Math.min(1, Math.max(0, (temperature - WARN_START) / (MAX_TEMP - WARN_START)));
+    heatOverlay.style.opacity = heat;
+
+    if (Math.round(temperature) >= MAX_TEMP) {
+        if (meltdown === null) {
+            meltdown = MELTDOWN_SECONDS;
+            heatOverlay.classList.add("flashing");
+            meltdownWarning.hidden = false;
+        }
+
+        meltdown -= dt;
+        meltdownCount.textContent = Math.max(0, meltdown).toFixed(1) + "s";
+
+        if (meltdown <= 0) {
+            dead = true;
+            heatOverlay.classList.remove("flashing");
+            meltdownWarning.hidden = true;
+            document.getElementById("gameOver").hidden = false;
+        }
+    } else if (meltdown !== null) {
+        meltdown = null;
+        heatOverlay.classList.remove("flashing");
+        meltdownWarning.hidden = true;
     }
 }
 
@@ -230,14 +258,12 @@ document.getElementById("restart").addEventListener("click", () => {
     location.reload();
 });
 
-
-
 setInterval(() => {
     if (dead) return;
 
     cash += moneyPerSecond() * 0.02;
     updateTemperature(0.02);
-    checkGameOver();
+    checkGameOver(0.02);
 
     showCash();
     showTemperature();
