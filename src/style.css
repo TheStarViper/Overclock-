@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
 
 :root {
     --radius: 8px;
@@ -23,7 +23,7 @@
 
 body {
     margin: 0;
-    font-family: "Pixelify Sans", monospace;
+    font-family: "Press Start 2P", monospace;
     color: var(--ink);
     background:
         repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.07) 0 2px, transparent 2px 4px),
