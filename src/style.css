@@ -303,7 +303,7 @@ button {
 }
 
 .upgradeRow:hover {
-    transform: translateY(-2px);
+    border: 6px solid var(--blue);
 }
 
 .upgradeRow.maxed {
@@ -379,4 +379,35 @@ button {
 
 .tier.owned {
     background: var(--c);
+}
+
+#tooltip {
+    position: fixed;
+    display: none;
+    z-index: 100;
+    max-width: 240px;
+    padding: 10px 12px;
+
+    background: var(--panel-dark);
+    border: 3px solid var(--edge);
+    border-radius: var(--radius);
+    color: #fff;
+    font-size: 0.85rem;
+    line-height: 1.25;
+    pointer-events: none;
+}
+
+#tooltip strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--orange);
+}
+
+#tooltip p {
+    margin: 0 0 6px;
+}
+
+#tooltip span {
+    font-weight: 700;
+    color: #9fb0ba;
 }

@@ -43,6 +43,38 @@ const shopData = {
     },
 };
 
+const descriptions = {
+    "Air Cooling": "A basic fan and heatsink. Enough to keep a stock chip alive.",
+    "120mm AIO": "A small liquid loop. Pulls heat off the CPU much faster than air.",
+    "360mm AIO": "Three fans and a big radiator for serious sustained overclocks.",
+    "Liquid Nitrogen": "Extreme cooling at -196°C.",
+    "Liquid Helium": "Colder than space itself. Lets the chip run far past its limits.",
+    "Carbonite Cooler": "Freezes heat solid. Nothing gets hot in here.",
+    "Neptunium Heatsink": "Drains heat from the die almost instantly.",
+    "Interdimensional Heatsink": "Dumps your heat into another dimension. Someone else's problem now.",
+
+    "Toothpaste": "Better than no cooling interface.",
+    "Thermal Paste": "Proper paste. Fills the tiny gaps so heat flows to the cooler.",
+    "Diamond Thermal Paste": "Diamond dust paste with excellent heat conduction.",
+    "Liquid Metal": "Metal that stays liquid.",
+    "Graphene Pad": "A one-atom-thick sheet that carries heat sideways and out.",
+    "Plasma Film": "A thin plasma layer that moves heat with almost no resistance.",
+    "Singularity Gel": "Heat goes in and never comes back out.",
+
+    "Bintel i3 4300": "An old dual-core. A humble starting point.",
+    "Bintel i5 9700": "A solid mid-range chip with room to push.",
+    "Bintel i7": "Fast, hot",
+    "Bintel i9": "Bintel's flagship. Raises your top speed a lot, and makes a lot of heat.",
+    "Piezen 5": "Piezen's budget chip. Efficient and surprisingly quick.",
+    "Piezen 7": "More cores, higher clocks, better efficiency.",
+    "Piezen 9": "A high-end chip built to be pushed to its limit.",
+    "Threadfixer 6000": "A workstation chip with a staggering number of threads.",
+    "Threadfixer 7000": "Faster, denser, and demanding to cool.",
+    "Threadfixer 8000": "Pushes clocks into places silicon wasn't meant for.",
+    "Threadfixer 9000": "Nearly the end for conventional chips.",
+    "Threadfixer 99999": "The final CPU.",
+};
+
 const AMBIENT = 30;
 const HEAT_PER_GHZ2 = 6;
 const BASE_COOLING = 0.9;
@@ -216,3 +248,47 @@ setInterval(() => {
 showShop();
 showCash();
 showPerSecond();
+
+const tooltip = document.createElement("div");
+tooltip.id = "tooltip";
+document.body.appendChild(tooltip);
+
+function tooltipFor(target) {
+    const row = target.closest(".upgradeRow");
+    if (!row) return null;
+
+    const key = row.dataset.category;
+    const tier = target.closest(".tier");
+    const index = tier ? [...tier.parentElement.children].indexOf(tier) : levels[key];
+
+    const item = shopData[key].items[index];
+    if (!item) return null;
+
+    const [name, cost] = item;
+    const status = index < levels[key] ? "Owned" : `$${cost.toLocaleString()}`;
+    return `<strong>${name}</strong><p>${descriptions[name] ?? ""}</p><span>${status}</span>`;
+}
+
+shopItems.addEventListener("mouseover", (event) => {
+    const html = tooltipFor(event.target);
+    if (html) {
+        tooltip.innerHTML = html;
+        tooltip.style.display = "block";
+    } else {
+        tooltip.style.display = "none";
+    }
+});
+
+shopItems.addEventListener("mousemove", (event) => {
+    let left = event.clientX - tooltip.offsetWidth - 16;
+    if (left < 8) left = event.clientX + 16;
+    let top = event.clientY - tooltip.offsetHeight / 2;
+    top = Math.max(8, Math.min(top, window.innerHeight - tooltip.offsetHeight - 8));
+
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+});
+
+shopItems.addEventListener("mouseleave", () => {
+    tooltip.style.display = "none";
+});
