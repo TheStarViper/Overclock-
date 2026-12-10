@@ -1,4 +1,5 @@
-const MAX_GHZ = 11;
+import { maxGHz, dead } from "./main.mjs";
+
 const STEP = 0.2;
 const TICK_MS = 2;
 
@@ -8,7 +9,8 @@ let ghz = 0;
 let target = 0;
 
 function faster() {
-    target = Math.min(MAX_GHZ, target + STEP);
+    if (dead) return;
+    target = Math.min(maxGHz, target + STEP);
 }
 
 function slower() {
@@ -16,6 +18,7 @@ function slower() {
 }
 
 function tick() {
+    if (dead) target = 0;
     const diff = target - ghz;
     ghz = Math.abs(diff) < 0.02 ? target : ghz + diff * 0.15;
     ghzEl.textContent = ghz.toFixed(1);
@@ -32,4 +35,4 @@ document.addEventListener("keydown", (event) => {
 setInterval(tick, TICK_MS);
 tick();
 
-export { ghz, MAX_GHZ };
+export { ghz, maxGHz as MAX_GHZ };

@@ -16,9 +16,20 @@
     --green: #2e7d32;
     --edge: #0f1a1a;
 }
-
 * {
     box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+img {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+::selection {
+    background: transparent;
 }
 
 body {
@@ -39,6 +50,8 @@ h2 {
 button {
     font-family: inherit;
 }
+
+#gameOver { position: fixed; top: 0; left: 0; }
 
 #CPUbg {
     position: fixed;
@@ -100,12 +113,6 @@ button {
 
 #cpu {
     width: 300px;
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-user-drag: none;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
 }
 
 #perSecond {

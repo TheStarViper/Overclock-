@@ -1,53 +1,66 @@
 const shopData = {
     cooler: {
-        icon: "images/cooler.png",
+        icon: "assets/img/cooler.svg",
         items: [
-            ["Air Cooling", 800],
-            ["120mm AIO", 3500],
-            ["360mm AIO", 17000],
-            ["Liquid Nitrogen", 85000],
-            ["Liquid Helium", 350000],
-            ["Carbonite Cooler", 1250000],
-            ["Neptunium Heatsink", 4000000],
-            ["Interdimensional Heatsink", 20000000],
+            ["Air Cooling",                                800,    1.6],
+            ["120mm AIO",                                 3500,    2.5],
+            ["360mm AIO",                                17000,    4],
+            ["Liquid Nitrogen",                          85000,    7],
+            ["Liquid Helium",                           350000,    12],
+            ["Carbonite Cooler",                       1250000,    20],
+            ["Neptunium Heatsink",                     4000000,    35],
+            ["Interdimensional Heatsink",             20000000,    60],
         ],
     },
     interface: {
-        icon: "images/interface.png",
+        icon: "assets/img/interface.svg",
         items: [
-            ["Toothpaste", 600],
-            ["Thermal Paste", 12500],
-            ["Diamond Thermal Paste", 100000],
-            ["Liquid Metal", 850000],
-            ["Graphene Pad", 3500000],
-            ["Plasma Film", 17000000],
-            ["Singularity Gel", 85000000],
+            ["Toothpaste",                                 600,    1.1],
+            ["Thermal Paste",                            12500,    1.25],
+            ["Diamond Thermal Paste",                   100000,    1.5],
+            ["Liquid Metal",                            850000,    1.8],
+            ["Graphene Pad",                           3500000,    2.2],
+            ["Plasma Film",                           17000000,    2.7],
+            ["Singularity Gel",                       85000000,    3.5],
         ],
     },
     cpu: {
-        icon: "images/cpu.png",
+        icon: "assets/img/cpu.svg",
         items: [
-            ["Bintel i3 4300", 4000],
-            ["Bintel i5 9700", 17000],
-            ["Bintel i7", 50000],
-            ["Bintel i9", 125000],
-            ["Piezen 5", 350000],
-            ["Piezen 7", 850000],
-            ["Piezen 9", 2000000],
-            ["Threadfixer 6000", 5000000],
-            ["Threadfixer 7000", 12500000],
-            ["Threadfixer 8000", 35000000],
-            ["Threadfixer 9000", 85000000],
-            ["Threadfixer 99999", 200000000],
+            ["Bintel i3 4300",                    4000,      3.8,     1.5],
+            ["Bintel i5 9700",                   17000,      4.2,       2],
+            ["Bintel i7",                        50000,      4.6,       3],
+            ["Bintel i9",                       125000,      5.0,       5],
+            ["Piezen 5",                        350000,      5.5,       8],
+            ["Piezen 7",                        850000,      6.0,      12],
+            ["Piezen 9",                       2000000,      6.5,      20],
+            ["Threadfixer 6000",               5000000,      7.0,      35],
+            ["Threadfixer 7000",              12500000,      7.8,      60],
+            ["Threadfixer 8000",              35000000,      8.6,     100],
+            ["Threadfixer 9000",              85000000,      9.5,     175],
+            ["Threadfixer 99999",            200000000,     11.0,     300],
         ],
     },
 };
 
+const AMBIENT = 30;
+const HEAT_PER_GHZ2 = 6;
+const BASE_COOLING = 0.9;
+const BASE_INTERFACE = 1;
+const TEMP_RESPONSE = 0.25;
+
+let temperature = AMBIENT;
+
+export let dead = false;
+export let maxGHz = 3.0;
 let cash = 0;
+let cashMultiplier = 1;
 const levels = Object.fromEntries(Object.keys(shopData).map((key) => [key, 0]));
 
 const shopItems = document.getElementById("shopItems");
 const cashEl = document.getElementById("cash");
+const temperatureEl = document.getElementById("temperature");
+temperatureEl.textContent = temperature;
 
 const BLUE = [21, 101, 184];
 const RED = [201, 52, 63];
@@ -112,13 +125,21 @@ function updateAffordability() {
 }
 
 function buy(key) {
+    if (dead) return;
     const next = shopData[key].items[levels[key]];
     if (!next || cash < next[1]) return;
 
     cash -= next[1];
+
+    if (key === "cpu") {
+        maxGHz = next[2];
+        cashMultiplier = next[3];
+    }
+
     levels[key]++;
     showShop();
     showCash();
+    showPerSecond();
 }
 
 function showCash() {
@@ -134,20 +155,63 @@ const perSecondEl = document.getElementById("perSecond");
 
 function moneyPerSecond() {
     const ghz = parseFloat(document.getElementById("ghz").textContent) || 0;
-    return Math.floor(ghz * ghz * 25 + 0.000001);
+    return Math.floor(ghz * ghz * cashMultiplier * 25 + 0.000001);
 }
 
 function showPerSecond() {
     perSecondEl.textContent =
         "$" + moneyPerSecond().toLocaleString() + "/s";
 }
+
+function currentGhz() {
+    return parseFloat(document.getElementById("ghz").textContent) || 0;
+}
+
+function currentCooling() {
+    const cooler = levels.cooler > 0
+        ? shopData.cooler.items[levels.cooler - 1][2]
+        : BASE_COOLING;
+    const paste = levels.interface > 0
+        ? shopData.interface.items[levels.interface - 1][2]
+        : BASE_INTERFACE;
+    return cooler * paste;
+}
+
+function updateTemperature(dt) {
+    const heat = currentGhz() ** 2 * HEAT_PER_GHZ2;
+    const target = AMBIENT + heat / currentCooling();
+    temperature += (target - temperature) * (1 - Math.exp(-TEMP_RESPONSE * dt));
+}
+
+function showTemperature() {
+    temperatureEl.textContent = Math.round(temperature);
+}
+
+function checkGameOver() {
+    if (temperature >= 100) {
+        dead = true;
+        document.getElementById("gameOver").hidden = false;
+    }
+}
+
+document.getElementById("restart").addEventListener("click", () => {
+    location.reload();
+});
+
+
+
 setInterval(() => {
-    cash += moneyPerSecond();
+    if (dead) return;
+
+    cash += moneyPerSecond() * 0.02;
+    updateTemperature(0.02);
+    checkGameOver();
 
     showCash();
+    showTemperature();
     showPerSecond();
     updateAffordability();
-}, 1000);
+}, 20);
 
 showShop();
 showCash();
