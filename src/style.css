@@ -484,3 +484,95 @@ button {
         transform: translate(-50%, -50%) scale(1.05);
     }
 }
+
+/* ---------- Game over ---------- */
+
+#gameOver {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+
+    background: rgba(15, 8, 8, 0.9);
+    color: #fff;
+    text-align: center;
+    animation: gameOverIn 0.6s ease-out;
+}
+
+#gameOver[hidden] {
+    display: none;
+}
+
+#gameOver h1 {
+    font-size: 5rem;
+    letter-spacing: 4px;
+    color: var(--red);
+    text-shadow: 0 5px 0 var(--edge);
+}
+
+#gameOver p {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #9fb0ba;
+}
+
+#finalStats {
+    display: flex;
+    gap: 16px;
+    margin: 8px 0;
+}
+
+#finalStats div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 170px;
+    padding: 14px 18px;
+
+    background: var(--panel);
+    border: 3px solid var(--edge);
+    border-radius: var(--radius);
+}
+
+#finalStats span {
+    font-size: 0.8rem;
+    color: #9fb0ba;
+}
+
+#finalStats b {
+    font-size: 1.7rem;
+    color: var(--orange);
+}
+
+#restart {
+    padding: 14px 44px;
+
+    background: var(--orange);
+    border: 3px solid var(--edge);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 0 var(--edge);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#restart:hover {
+    background: #ffc65c;
+}
+
+#restart:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--edge);
+}
+
+@keyframes gameOverIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
