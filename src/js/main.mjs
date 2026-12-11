@@ -76,13 +76,15 @@ const descriptions = {
 };
 
 const AMBIENT = 30;
-const HEAT_PER_GHZ2 = 6;
-const BASE_COOLING = 0.9;
+const HEAT_PER_GHZ2 = 12;
+const BASE_COOLING = 0.5;
 const BASE_INTERFACE = 1;
 const TEMP_RESPONSE = 0.25;
 const MAX_TEMP = 100;
 const WARN_START = 80;
-const MELTDOWN_SECONDS = 10;
+const MELTDOWN_SECONDS = 3;
+
+
 let meltdown = null;
 
 const heatOverlay = document.getElementById("heatOverlay");
