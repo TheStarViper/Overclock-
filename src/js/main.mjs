@@ -27,10 +27,10 @@ const shopData = {
     cpu: {
         icon: "assets/img/cpu.svg",
         items: [
-            ["Bintel i3 4300",                    4000,      3.8,     1.5],
-            ["Bintel i5 9700",                   17000,      4.2,       2],
-            ["Bintel i7",                        50000,      4.6,       3],
-            ["Bintel i9",                       125000,      5.0,       5],
+            ["Bintel b3 4300",                    4000,      3.8,     1.5],
+            ["Bintel b5 9700",                   17000,      4.2,       2],
+            ["Bintel b7 10700",                        50000,      4.6,       3],
+            ["Bintel b9 14900",                       125000,      5.0,       5],
             ["Piezen 5",                        350000,      5.5,       8],
             ["Piezen 7",                        850000,      6.0,      12],
             ["Piezen 9",                       2000000,      6.5,      20],
@@ -61,10 +61,10 @@ const descriptions = {
     "Plasma Film": "A thin plasma layer that moves heat with almost no resistance.",
     "Singularity Gel": "Heat goes in and never comes back out.",
 
-    "Bintel i3 4300": "An old dual-core. A humble starting point.",
-    "Bintel i5 9700": "A solid mid-range chip with room to push.",
-    "Bintel i7": "Fast, hot",
-    "Bintel i9": "Bintel's flagship. Raises your top speed a lot, and makes a lot of heat.",
+    "Bintel b3 4300": "An old dual-core. A humble starting point.",
+    "Bintel b5 9700": "A solid mid-range chip with room to push.",
+    "Bintel b7 10700": "Fast, hot",
+    "Bintel b9 14900": "Bintel's flagship. Raises your top speed a lot, and makes a lot of heat.",
     "Piezen 5": "Piezen's budget chip. Efficient and surprisingly quick.",
     "Piezen 7": "More cores, higher clocks, better efficiency.",
     "Piezen 9": "A high-end chip built to be pushed to its limit.",
@@ -76,8 +76,14 @@ const descriptions = {
 };
 
 const AMBIENT = 30;
+<<<<<<< HEAD
 const HEAT_PER_GHZ2 = 12;
 const BASE_COOLING = 0.5;
+=======
+const HEAT_PER_GHZ2 = 6;
+let bestGhz = 0;
+const BASE_COOLING = 0.9;
+>>>>>>> 47db2b23ecc090412cbc9bf8a35c4fbfce735d09
 const BASE_INTERFACE = 1;
 const TEMP_RESPONSE = 0.25;
 const MAX_TEMP = 100;
@@ -168,6 +174,7 @@ function updateAffordability() {
 
 function buy(key) {
     if (dead) return;
+    bestGhz = Math.max(bestGhz, currentGhz());
     const next = shopData[key].items[levels[key]];
     if (!next || cash < next[1]) return;
 
@@ -247,6 +254,8 @@ function checkGameOver(dt) {
             dead = true;
             heatOverlay.classList.remove("flashing");
             meltdownWarning.hidden = true;
+            document.getElementById("finalCash").textContent = "$" + Math.floor(cash).toLocaleString();
+            document.getElementById("finalGhz").textContent = bestGhz.toFixed(1) + " GHz";
             document.getElementById("gameOver").hidden = false;
         }
     } else if (meltdown !== null) {

@@ -44,9 +44,15 @@
     </main>
 
     <div id="gameOver" hidden>
-        <h1>OVERHEATED</h1>
-        <p>Your CPU melted.</p>
-        <button id="restart">Try again</button>
+        <h1>GAME OVER</h1>
+        <p>Your CPU melted down.</p>
+
+        <div id="finalStats">
+            <div><span>Final cash</span><b id="finalCash">$0</b></div>
+            <div><span>Top clock reached</span><b id="finalGhz">0.0 GHz</b></div>
+        </div>
+
+        <button id="restart">New Game</button>
     </div>
 
     <div id="heatOverlay"></div>
