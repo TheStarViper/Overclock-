@@ -2,26 +2,26 @@ const shopData = {
     cooler: {
         icon: "assets/img/cooler.svg",
         items: [
-            ["Air Cooling",                                800,    1.6],
-            ["120mm AIO",                                 3500,    2.5],
-            ["360mm AIO",                                17000,    4],
-            ["Liquid Nitrogen",                          85000,    7],
-            ["Liquid Helium",                           350000,    12],
-            ["Carbonite Cooler",                       1250000,    20],
-            ["Neptunium Heatsink",                     4000000,    35],
-            ["Interdimensional Heatsink",             20000000,    60],
+            ["Air Cooling",                800,  1.2],
+            ["120mm AIO",                 3500,  1.8],
+            ["360mm AIO",                17000,  2.5],
+            ["Liquid Nitrogen",          85000,  3.5],
+            ["Liquid Helium",           350000,  4.8],
+            ["Carbonite Cooler",       1250000,  6.5],
+            ["Neptunium Heatsink",     4000000,  8.5],
+            ["Interdimensional Heatsink", 20000000, 11],
         ],
     },
     interface: {
         icon: "assets/img/interface.svg",
         items: [
-            ["Toothpaste",                                 600,    1.1],
-            ["Thermal Paste",                            12500,    1.25],
-            ["Diamond Thermal Paste",                   100000,    1.5],
-            ["Liquid Metal",                            850000,    1.8],
-            ["Graphene Pad",                           3500000,    2.2],
-            ["Plasma Film",                           17000000,    2.7],
-            ["Singularity Gel",                       85000000,    3.5],
+            ["Toothpaste",                 600,  1.05],
+            ["Thermal Paste",            12500,  1.15],
+            ["Diamond Thermal Paste",  100000,  1.25],
+            ["Liquid Metal",            850000,  1.35],
+            ["Graphene Pad",           3500000,  1.5],
+            ["Plasma Film",           17000000,  1.65],
+            ["Singularity Gel",       85000000,  1.8],
         ],
     },
     cpu: {
@@ -29,8 +29,8 @@ const shopData = {
         items: [
             ["Bintel b3 4300",                    4000,      3.8,     1.5],
             ["Bintel b5 9700",                   17000,      4.2,       2],
-            ["Bintel b7 10700",                        50000,      4.6,       3],
-            ["Bintel b9 14900",                       125000,      5.0,       5],
+            ["Bintel b7 10700",                  50000,      4.6,       3],
+            ["Bintel b9 14900",                 125000,      5.0,       5],
             ["Piezen 5",                        350000,      5.5,       8],
             ["Piezen 7",                        850000,      6.0,      12],
             ["Piezen 9",                       2000000,      6.5,      20],
@@ -76,14 +76,9 @@ const descriptions = {
 };
 
 const AMBIENT = 30;
-<<<<<<< HEAD
 const HEAT_PER_GHZ2 = 12;
 const BASE_COOLING = 0.5;
-=======
-const HEAT_PER_GHZ2 = 6;
-let bestGhz = 0;
-const BASE_COOLING = 0.9;
->>>>>>> 47db2b23ecc090412cbc9bf8a35c4fbfce735d09
+let bestGhz = 3;
 const BASE_INTERFACE = 1;
 const TEMP_RESPONSE = 0.25;
 const MAX_TEMP = 100;
@@ -101,7 +96,7 @@ let temperature = AMBIENT;
 
 export let dead = false;
 export let maxGHz = 3.0;
-let cash = 0;
+let cash = 9999999999999;
 let cashMultiplier = 1;
 const levels = Object.fromEntries(Object.keys(shopData).map((key) => [key, 0]));
 
