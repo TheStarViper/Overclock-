@@ -136,7 +136,7 @@ let temperature = AMBIENT;
 
 export let dead = false;
 export let maxGHz = 3.0;
-let cash = 0;
+let cash = 99999999;
 let cashMultiplier = 1;
 const levels = Object.fromEntries(Object.keys(shopData).map((key) => [key, 0]));
 
