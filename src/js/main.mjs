@@ -1,120 +1,275 @@
 import { sfx } from "./sfx.mjs";
 
 const shopData = {
-    cooler: {
-        icon: "assets/img/cooler.svg",
-        items: [
-            ["Air Cooling",                800,  1.2],
-            ["120mm AIO",                 3500,  1.8],
-            ["360mm AIO",                17000,  2.5],
-            ["Liquid Nitrogen",          85000,  3.5],
-            ["Liquid Helium",           350000,  4.8],
-            ["Carbonite Cooler",       1250000,  6.5],
-            ["Neptunium Heatsink",     4000000,  8.5],
-            ["Interdimensional Heatsink", 20000000, 11],
-        ],
-    },
-    interface: {
-        icon: "assets/img/interface.svg",
-        items: [
-            ["Toothpaste",                 600,  1.05],
-            ["Thermal Paste",            12500,  1.15],
-            ["Diamond Thermal Paste",  100000,  1.25],
-            ["Liquid Metal",            850000,  1.35],
-            ["Graphene Pad",           3500000,  1.5],
-            ["Plasma Film",           17000000,  1.65],
-            ["Singularity Gel",       85000000,  1.8],
-        ],
-    },
-    cpu: {
-        icon: "assets/img/cpu.svg",
-        items: [
-            ["Bintel b3 4300",                    3000,      3.8,     1.5],
-            ["Bintel b5 9700",                   12000,      4.2,       2],
-            ["Bintel b7 10700",                  20000,      4.6,       3],
-            ["Bintel b9 14900",                  40000,      5.0,       5],
-            ["Bintel b7 10700",                  75000,      4.6,       3],
-            ["Bintel b9 14900",                 125000,      5.0,       5],
-            ["Piezen 5",                        350000,      5.5,       8],
-            ["Piezen 7",                        850000,      6.0,      12],
-            ["Piezen 9",                       2000000,      6.5,      20],
-            ["Threadfixer 6000",               5000000,      7.0,      35],
-            ["Threadfixer 7000",              12500000,      7.8,      60],
-            ["Threadfixer 8000",              35000000,      8.6,     100],
-            ["Threadfixer 9000",              85000000,      9.5,     175],
-            ["Threadfixer 99999",            200000000,     11.0,     300],
-        ],
-    },
+	cooler: {
+		icon: "assets/img/cooler.svg",
+		items: [
+			["Air Cooling", 800, 1.2],
+			["120mm AIO", 3500, 1.8],
+			["360mm AIO", 17000, 2.5],
+			["Liquid Nitrogen", 85000, 3.5],
+			["Liquid Helium", 350000, 4.8],
+			["Carbonite Cooler", 1250000, 6.5],
+			["Neptunium Heatsink", 4000000, 8.5],
+			["Interdimensional Heatsink", 20000000, 11],
+		],
+	},
+	interface: {
+		icon: "assets/img/interface.svg",
+		items: [
+			["Toothpaste", 600, 1.05],
+			["Thermal Paste", 12500, 1.15],
+			["Diamond Thermal Paste", 100000, 1.25],
+			["Liquid Metal", 850000, 1.35],
+			["Graphene Pad", 3500000, 1.5],
+			["Plasma Film", 17000000, 1.65],
+			["Singularity Gel", 85000000, 1.8],
+		],
+	},
+	cpu: {
+		icon: "assets/img/cpu.svg",
+		items: [
+			["Bintel b3 4300", 3000, 3.8, 1.5],
+			["Bintel b5 9700", 12000, 4.2, 2],
+			["Bintel b7 10700", 20000, 4.6, 3],
+			["Bintel b9 14900", 40000, 5.0, 5],
+			["Bintel b7 10700", 75000, 4.6, 3],
+			["Bintel b9 14900", 125000, 5.0, 5],
+			["Piezen 5", 350000, 5.5, 8],
+			["Piezen 7", 850000, 6.0, 12],
+			["Piezen 9", 2000000, 6.5, 20],
+			["Threadfixer 6000", 5000000, 7.0, 35],
+			["Threadfixer 7000", 12500000, 7.8, 60],
+			["Threadfixer 8000", 35000000, 8.6, 100],
+			["Threadfixer 9000", 85000000, 9.5, 175],
+			["Threadfixer 99999", 200000000, 11.0, 300],
+		],
+	},
 };
 
 const cpuImg = document.getElementById("cpu");
 
 const descriptions = {
-    "Air Cooling": "A basic fan and heatsink. Enough to keep a stock chip alive.",
-    "120mm AIO": "A small liquid loop. Pulls heat off the CPU much faster than air.",
-    "360mm AIO": "Three fans and a big radiator for serious sustained overclocks.",
-    "Liquid Nitrogen": "Extreme cooling at -196°C.",
-    "Liquid Helium": "Colder than space itself. Lets the chip run far past its limits.",
-    "Carbonite Cooler": "Freezes heat solid. Nothing gets hot in here.",
-    "Neptunium Heatsink": "Drains heat from the die almost instantly.",
-    "Interdimensional Heatsink": "Dumps your heat into another dimension. Someone else's problem now.",
+	"Air Cooling": "A basic fan and heatsink. Enough to keep a stock chip alive.",
+	"120mm AIO":
+		"A small liquid loop. Pulls heat off the CPU much faster than air.",
+	"360mm AIO":
+		"Three fans and a big radiator for serious sustained overclocks.",
+	"Liquid Nitrogen": "Extreme cooling at -196°C.",
+	"Liquid Helium":
+		"Colder than space itself. Lets the chip run far past its limits.",
+	"Carbonite Cooler": "Freezes heat solid. Nothing gets hot in here.",
+	"Neptunium Heatsink": "Drains heat from the die almost instantly.",
+	"Interdimensional Heatsink":
+		"Dumps your heat into another dimension. Someone else's problem now.",
 
-    "Toothpaste": "Better than no cooling interface.",
-    "Thermal Paste": "Proper paste. Fills the tiny gaps so heat flows to the cooler.",
-    "Diamond Thermal Paste": "Diamond dust paste with excellent heat conduction.",
-    "Liquid Metal": "Metal that stays liquid.",
-    "Graphene Pad": "A one-atom-thick sheet that carries heat sideways and out.",
-    "Plasma Film": "A thin plasma layer that moves heat with almost no resistance.",
-    "Singularity Gel": "Heat goes in and never comes back out.",
+	Toothpaste: "Better than no cooling interface.",
+	"Thermal Paste":
+		"Proper paste. Fills the tiny gaps so heat flows to the cooler.",
+	"Diamond Thermal Paste": "Diamond dust paste with excellent heat conduction.",
+	"Liquid Metal": "Metal that stays liquid.",
+	"Graphene Pad": "A one-atom-thick sheet that carries heat sideways and out.",
+	"Plasma Film":
+		"A thin plasma layer that moves heat with almost no resistance.",
+	"Singularity Gel": "Heat goes in and never comes back out.",
 
-    "Bintel b3 4300": "An old dual-core. A humble starting point.",
-    "Bintel b5 9700": "A solid mid-range chip with room to push.",
-    "Bintel b7 10700": "Fast, hot",
-    "Bintel b9 14900": "Bintel's flagship. Raises your top speed a lot, and makes a lot of heat.",
-    "Piezen 5": "Piezen's budget chip. Efficient and surprisingly quick.",
-    "Piezen 7": "More cores, higher clocks, better efficiency.",
-    "Piezen 9": "A high-end chip built to be pushed to its limit.",
-    "Threadfixer 6000": "A workstation chip with a staggering number of threads.",
-    "Threadfixer 7000": "Faster, denser, and demanding to cool.",
-    "Threadfixer 8000": "Pushes clocks into places silicon wasn't meant for.",
-    "Threadfixer 9000": "Nearly the end for conventional chips.",
-    "Threadfixer 99999": "The final CPU.",
+	"Bintel b3 4300": "An old dual-core. A humble starting point.",
+	"Bintel b5 9700": "A solid mid-range chip with room to push.",
+	"Bintel b7 10700": "Fast, hot",
+	"Bintel b9 14900":
+		"Bintel's flagship. Raises your top speed a lot, and makes a lot of heat.",
+	"Piezen 5": "Piezen's budget chip. Efficient and surprisingly quick.",
+	"Piezen 7": "More cores, higher clocks, better efficiency.",
+	"Piezen 9": "A high-end chip built to be pushed to its limit.",
+	"Threadfixer 6000": "A workstation chip with a staggering number of threads.",
+	"Threadfixer 7000": "Faster, denser, and demanding to cool.",
+	"Threadfixer 8000": "Pushes clocks into places silicon wasn't meant for.",
+	"Threadfixer 9000": "Nearly the end for conventional chips.",
+	"Threadfixer 99999": "The final CPU.",
 };
 
 const relics = {
-    luckyPenny:   { name: "Lucky Penny",         rarity: "common",   cost: 5000,   desc: "+15% cash per second.",                              effect: { income: 1.15 } },
-    deskFan:      { name: "Desk Fan",            rarity: "common",   cost: 6000,   desc: "+15% cooling.",                                      effect: { cooling: 1.15 } },
-    heatSticker:  { name: "Heat Sink Sticker",   rarity: "common",   cost: 8000,   desc: "Generate 10% less heat.",                            effect: { heat: 0.9 } },
-    emergencyFuse:{ name: "Emergency Fuse",      rarity: "uncommon", cost: 15000,  desc: "+3 seconds on the shutdown countdown.",              effect: { meltdown: 3 } },
-    peaBag:       { name: "Frozen Pea Bag",      rarity: "uncommon", cost: 40000,  desc: "+35% cooling.",                                      effect: { cooling: 1.35 } },
-    goldCalc:     { name: "Golden Calculator",   rarity: "uncommon", cost: 60000,  desc: "+40% cash per second.",                              effect: { income: 1.4 } },
-    acUnit:       { name: "Window AC Unit",      rarity: "uncommon", cost: 90000,  desc: "The room is 8° colder.",                             effect: { ambient: 8 } },
-    goldPins:     { name: "Gold Plated Pins",    rarity: "rare",     cost: 290000, desc: "+75% cash per second, but 10% more heat.",           effect: { income: 1.75, heat: 1.1 } },
-    stickyNote:     { name: "Sticky Note",            rarity: "common",   cost: 7000,    desc: "+1 second on the shutdown countdown.",               effect: { meltdown: 1 } },
-    pocketChange:  { name: "Pocket Change",      rarity: "common",   cost: 4000,    desc: "+$50 cash per second, even at 0 GHz.",                          effect: { passive: 50 } },
-    eggTimer:      { name: "Egg Timer",          rarity: "common",   cost: 6000,    desc: "The relic shop refreshes 15% faster.",                          effect: { refresh: 0.85 } },
-    rubberDuck:    { name: "Rubber Duck",        rarity: "common",   cost: 9000,    desc: "Survive 5° hotter before shutdown.",                            effect: { maxTemp: 5 } },
-    heatSponge:    { name: "Heat Sponge",        rarity: "common",   cost: 7500,    desc: "Temperature changes 20% slower.",                               effect: { inertia: 0.8 } },
-    hotSauce:      { name: "Hot Sauce",          rarity: "common",   cost: 7000,    desc: "+4% cash per second for every 10° above room temperature.",     effect: { hotIncome: 0.04 } },
-    couponBook:    { name: "Coupon Book",        rarity: "common",   cost: 8000,    desc: "Upgrades cost 10% less.",                                       effect: { discount: 0.9 } },
-    loyaltyCard:   { name: "Loyalty Card",       rarity: "uncommon", cost: 50000,   desc: "Upgrades cost 15% less.",                                       effect: { discount: 0.85 } },
-    displayCase:   { name: "Display Case",       rarity: "uncommon", cost: 80000,   desc: "The relic shop offers 1 extra relic.",                          effect: { slots: 1 } },
-    secondWind:    { name: "Second Wind",        rarity: "rare",     cost: 350000,  desc: "Survive one shutdown. It cools you 40° below the limit.",       effect: { revive: 1 } },
-    nineLives:     { name: "Nine Lives",         rarity: "rare",     cost: 1500000, desc: "Survive two more shutdowns.",                                   effect: { revive: 2 } },
-    wholesale:     { name: "Wholesale Contract", rarity: "rare",     cost: 700000,  desc: "Upgrades cost 40% less.",                                       effect: { discount: 0.6 } },
-    blackMarket:   { name: "Black Market",       rarity: "rare",     cost: 600000,  desc: "The relic shop offers 1 extra relic and refreshes 30% faster.", effect: { slots: 1, refresh: 0.7 } },
-    
+	luckyPenny: {
+		name: "Lucky Penny",
+		rarity: "common",
+		cost: 5000,
+		desc: "+15% cash per second.",
+		effect: { income: 1.15 },
+	},
+	deskFan: {
+		name: "Desk Fan",
+		rarity: "common",
+		cost: 6000,
+		desc: "+15% cooling.",
+		effect: { cooling: 1.15 },
+	},
+	heatSticker: {
+		name: "Heat Sink Sticker",
+		rarity: "common",
+		cost: 8000,
+		desc: "Generate 10% less heat.",
+		effect: { heat: 0.9 },
+	},
+	emergencyFuse: {
+		name: "Emergency Fuse",
+		rarity: "uncommon",
+		cost: 15000,
+		desc: "+3 seconds on the shutdown countdown.",
+		effect: { meltdown: 3 },
+	},
+	peaBag: {
+		name: "Frozen Pea Bag",
+		rarity: "uncommon",
+		cost: 40000,
+		desc: "+35% cooling.",
+		effect: { cooling: 1.35 },
+	},
+	goldCalc: {
+		name: "Golden Calculator",
+		rarity: "uncommon",
+		cost: 60000,
+		desc: "+40% cash per second.",
+		effect: { income: 1.4 },
+	},
+	acUnit: {
+		name: "Window AC Unit",
+		rarity: "uncommon",
+		cost: 90000,
+		desc: "The room is 8° colder.",
+		effect: { ambient: 8 },
+	},
+	goldPins: {
+		name: "Gold Plated Pins",
+		rarity: "rare",
+		cost: 290000,
+		desc: "+75% cash per second, but 10% more heat.",
+		effect: { income: 1.75, heat: 1.1 },
+	},
+	stickyNote: {
+		name: "Sticky Note",
+		rarity: "common",
+		cost: 7000,
+		desc: "+1 second on the shutdown countdown.",
+		effect: { meltdown: 1 },
+	},
+	pocketChange: {
+		name: "Pocket Change",
+		rarity: "common",
+		cost: 4000,
+		desc: "+$50 cash per second, even at 0 GHz.",
+		effect: { passive: 50 },
+	},
+	eggTimer: {
+		name: "Egg Timer",
+		rarity: "common",
+		cost: 6000,
+		desc: "The relic shop refreshes 15% faster.",
+		effect: { refresh: 0.85 },
+	},
+	rubberDuck: {
+		name: "Rubber Duck",
+		rarity: "common",
+		cost: 9000,
+		desc: "Survive 5° hotter before shutdown.",
+		effect: { maxTemp: 5 },
+	},
+	heatSponge: {
+		name: "Heat Sponge",
+		rarity: "common",
+		cost: 7500,
+		desc: "Temperature changes 20% slower.",
+		effect: { inertia: 0.8 },
+	},
+	hotSauce: {
+		name: "Hot Sauce",
+		rarity: "common",
+		cost: 7000,
+		desc: "+4% cash per second for every 10° above room temperature.",
+		effect: { hotIncome: 0.04 },
+	},
+	couponBook: {
+		name: "Coupon Book",
+		rarity: "common",
+		cost: 8000,
+		desc: "Upgrades cost 10% less.",
+		effect: { discount: 0.9 },
+	},
+	loyaltyCard: {
+		name: "Loyalty Card",
+		rarity: "uncommon",
+		cost: 50000,
+		desc: "Upgrades cost 15% less.",
+		effect: { discount: 0.85 },
+	},
+	displayCase: {
+		name: "Display Case",
+		rarity: "uncommon",
+		cost: 80000,
+		desc: "The relic shop offers 1 extra relic.",
+		effect: { slots: 1 },
+	},
+	secondWind: {
+		name: "Second Wind",
+		rarity: "rare",
+		cost: 350000,
+		desc: "Survive one shutdown. It cools you 40° below the limit.",
+		effect: { revive: 1 },
+	},
+	nineLives: {
+		name: "Nine Lives",
+		rarity: "rare",
+		cost: 1500000,
+		desc: "Survive two more shutdowns.",
+		effect: { revive: 2 },
+	},
+	wholesale: {
+		name: "Wholesale Contract",
+		rarity: "rare",
+		cost: 700000,
+		desc: "Upgrades cost 40% less.",
+		effect: { discount: 0.6 },
+	},
+	blackMarket: {
+		name: "Black Market",
+		rarity: "rare",
+		cost: 600000,
+		desc: "The relic shop offers 1 extra relic and refreshes 30% faster.",
+		effect: { slots: 1, refresh: 0.7 },
+	},
 };
 
 const ownedRelics = [];
 let baseMaxGhz = 3.0;
 const blankMods = () => ({
-    income: 1, cooling: 1, heat: 1, discount: 1, inertia: 1, refresh: 1,
-    maxGhz: 0, meltdown: 0, ambient: 0, passive: 0, interest: 0,
-    hotIncome: 0, refund: 0, maxTemp: 0, revive: 0, slots: 0,
+	income: 1,
+	cooling: 1,
+	heat: 1,
+	discount: 1,
+	inertia: 1,
+	refresh: 1,
+	maxGhz: 0,
+	meltdown: 0,
+	ambient: 0,
+	passive: 0,
+	interest: 0,
+	hotIncome: 0,
+	refund: 0,
+	maxTemp: 0,
+	revive: 0,
+	slots: 0,
 });
-const additive = ["maxGhz", "meltdown", "ambient", "passive", "interest",
-                  "hotIncome", "refund", "maxTemp", "revive", "slots"];
+const additive = [
+	"maxGhz",
+	"meltdown",
+	"ambient",
+	"passive",
+	"interest",
+	"hotIncome",
+	"refund",
+	"maxTemp",
+	"revive",
+	"slots",
+];
 
 let relicMods = blankMods();
 let revivesUsed = 0;
@@ -122,17 +277,17 @@ let revivesUsed = 0;
 const price = (cost) => Math.ceil(cost * Math.max(0.3, relicMods.discount));
 
 function applyRelics() {
-    const mods = blankMods();
+	const mods = blankMods();
 
-    for (const id of ownedRelics) {
-        for (const [key, value] of Object.entries(relics[id].effect)) {
-            if (additive.includes(key)) mods[key] += value;
-            else mods[key] *= value;
-        }
-    }
+	for (const id of ownedRelics) {
+		for (const [key, value] of Object.entries(relics[id].effect)) {
+			if (additive.includes(key)) mods[key] += value;
+			else mods[key] *= value;
+		}
+	}
 
-    relicMods = mods;
-    maxGHz = baseMaxGhz + mods.maxGhz;
+	relicMods = mods;
+	maxGHz = baseMaxGhz + mods.maxGhz;
 }
 
 const AMBIENT = 30;
@@ -145,7 +300,6 @@ const MAX_TEMP = 100;
 const WARN_START = 80;
 const MELTDOWN_SECONDS = 3;
 
-
 let meltdown = null;
 
 const heatOverlay = document.getElementById("heatOverlay");
@@ -155,7 +309,8 @@ const meltdownCount = document.getElementById("meltdownCount");
 const front = document.getElementById("front");
 const back = document.getElementById("back");
 const card = document.getElementById("card");
-document.getElementById("flip").onclick = () => card.classList.toggle("flipped");
+document.getElementById("flip").onclick = () =>
+	card.classList.toggle("flipped");
 
 let temperature = AMBIENT;
 
@@ -174,196 +329,209 @@ const BLUE = [21, 101, 184];
 const RED = [201, 52, 63];
 
 function drawCpu() {
-    const p = "assets/img/";
-    front.src = `${p}cpu-${levels.cpu}.svg`;
-    back.style.backgroundImage = `url(${p}cooler-${levels.cooler}.svg),url(${p}interface-${levels.interface}.svg),url(${p}cpu-${levels.cpu}.svg)`;
+	const p = "assets/img/";
+	front.src = `${p}cpu-${levels.cpu}.svg`;
+	back.style.backgroundImage = `url(${p}cooler-${levels.cooler}.svg),url(${p}interface-${levels.interface}.svg),url(${p}cpu-${levels.cpu}.svg)`;
 }
 
 function tierColor(i, count) {
-    const t = count > 1 ? i / (count - 1) : 0;
-    const [r, g, b] = BLUE.map((c, k) => Math.round(c + (RED[k] - c) * t));
-    return `rgb(${r} ${g} ${b})`;
+	const t = count > 1 ? i / (count - 1) : 0;
+	const [r, g, b] = BLUE.map((c, k) => Math.round(c + (RED[k] - c) * t));
+	return `rgb(${r} ${g} ${b})`;
 }
 
 const maxTiers = Math.max(
-    ...Object.values(shopData).map((data) => data.items.length)
+	...Object.values(shopData).map((data) => data.items.length),
 );
 shopItems.style.setProperty("--max", maxTiers);
 
 function showShop() {
-    shopItems.innerHTML = Object.entries(shopData)
-        .map(([key, data]) => {
-            const level = levels[key];
-            const count = data.items.length;
-            const maxed = level >= count;
-            const [name, cost] = maxed ? ["Maxed out", 0] : data.items[level];
+	shopItems.innerHTML = Object.entries(shopData)
+		.map(([key, data]) => {
+			const level = levels[key];
+			const count = data.items.length;
+			const maxed = level >= count;
+			const [name, cost] = maxed ? ["Maxed out", 0] : data.items[level];
 
-            const tiers = data.items
-                .map(([tierName], i) => {
-                    const state =
-                        i < level ? " owned" : i === level ? " next" : "";
-                    return `<span class="tier${state}" style="--c:${tierColor(
-                        i,
-                        count
-                    )}" title="${tierName}"></span>`;
-                })
-                .join("");
+			const tiers = data.items
+				.map(([tierName], i) => {
+					const state = i < level ? " owned" : i === level ? " next" : "";
+					return `<span class="tier${state}" style="--c:${tierColor(
+						i,
+						count,
+					)}" title="${tierName}"></span>`;
+				})
+				.join("");
 
-            return `
+			return `
             <button class="upgradeRow${
-                maxed ? " maxed" : ""
-            }" data-category="${key}">
+							maxed ? " maxed" : ""
+						}" data-category="${key}">
                 <span class="upgradeIcon" style="background-image:url('assets/img/${key}-${Math.min(level + 1, count)}.svg')"></span>
                 <span class="upgradeInfo">
                     <span class="upgradePrice">${
-                        maxed ? "MAX" : "$" + price(cost).toLocaleString()
-                    }</span>
+											maxed ? "MAX" : "$" + price(cost).toLocaleString()
+										}</span>
                     <span class="upgradeName">${name}</span>
                 </span>
                 <span class="upgradeTiers">${tiers}</span>
             </button>`;
-        })
-        .join("");
+		})
+		.join("");
 
-    updateAffordability();
+	updateAffordability();
 }
 
 function updateAffordability() {
-    shopItems.querySelectorAll(".upgradeRow").forEach((row) => {
-        const key = row.dataset.category;
-        const next = shopData[key].items[levels[key]];
-        row.classList.toggle("affordable", Boolean(next) && cash >= price(next[1]));
-    });
+	shopItems.querySelectorAll(".upgradeRow").forEach((row) => {
+		const key = row.dataset.category;
+		const next = shopData[key].items[levels[key]];
+		row.classList.toggle("affordable", Boolean(next) && cash >= price(next[1]));
+	});
 }
 
 function buy(key) {
-    if (dead) return;
-    bestGhz = Math.max(bestGhz, currentGhz());
-    const next = shopData[key].items[levels[key]];
-    if (!next) return;
-    const cost = price(next[1]);
-   if (cash < cost) { sfx.deny(); return; }
-    sfx.buy(levels[key]);
-    cash -= cost;
-    cash += cost * relicMods.refund;
+	if (dead) return;
+	bestGhz = Math.max(bestGhz, currentGhz());
+	const next = shopData[key].items[levels[key]];
+	if (!next) return;
+	const cost = price(next[1]);
+	if (cash < cost) {
+		sfx.deny();
+		return;
+	}
+	sfx.buy(levels[key]);
+	cash -= cost;
+	cash += cost * relicMods.refund;
 
-    if (key === "cpu") {
-        baseMaxGhz = next[2];
-        cashMultiplier = next[3];
-        applyRelics();
-    }
+	if (key === "cpu") {
+		baseMaxGhz = next[2];
+		cashMultiplier = next[3];
+		applyRelics();
+	}
 
-    levels[key]++;
+	levels[key]++;
 
-    drawCpu();
+	drawCpu();
 
-    showShop();
-    showCash();
-    showPerSecond();
+	showShop();
+	showCash();
+	showPerSecond();
 }
 
 function showCash() {
-    cashEl.textContent = Math.floor(cash).toLocaleString();
+	cashEl.textContent = Math.floor(cash).toLocaleString();
 }
 
 shopItems.addEventListener("click", (event) => {
-    const row = event.target.closest(".upgradeRow");
-    if (row) buy(row.dataset.category);
+	const row = event.target.closest(".upgradeRow");
+	if (row) buy(row.dataset.category);
 });
 
 const perSecondEl = document.getElementById("perSecond");
 
 function moneyPerSecond() {
-    const ghz = parseFloat(document.getElementById("ghz").textContent) || 0;
-    const hot = 1 + (relicMods.hotIncome * Math.max(0, temperature - AMBIENT)) / 10;
-    const earned = ghz * ghz * cashMultiplier * relicMods.income * hot * 25;
-    return Math.floor(earned + relicMods.passive + cash * relicMods.interest + 0.000001);
+	const ghz = parseFloat(document.getElementById("ghz").textContent) || 0;
+	const hot =
+		1 + (relicMods.hotIncome * Math.max(0, temperature - AMBIENT)) / 10;
+	const earned = ghz * ghz * cashMultiplier * relicMods.income * hot * 25;
+	return Math.floor(
+		earned + relicMods.passive + cash * relicMods.interest + 0.000001,
+	);
 }
 
 function showPerSecond() {
-    perSecondEl.textContent =
-        "$" + moneyPerSecond().toLocaleString() + "/s";
+	perSecondEl.textContent = "$" + moneyPerSecond().toLocaleString() + "/s";
 }
 
 function currentGhz() {
-    return parseFloat(document.getElementById("ghz").textContent) || 0;
+	return parseFloat(document.getElementById("ghz").textContent) || 0;
 }
 
 function currentCooling() {
-    const cooler = levels.cooler > 0
-        ? shopData.cooler.items[levels.cooler - 1][2]
-        : BASE_COOLING;
-    const paste = levels.interface > 0
-        ? shopData.interface.items[levels.interface - 1][2]
-        : BASE_INTERFACE;
-    return cooler * paste * relicMods.cooling;
+	const cooler =
+		levels.cooler > 0
+			? shopData.cooler.items[levels.cooler - 1][2]
+			: BASE_COOLING;
+	const paste =
+		levels.interface > 0
+			? shopData.interface.items[levels.interface - 1][2]
+			: BASE_INTERFACE;
+	return cooler * paste * relicMods.cooling;
 }
 
 function updateTemperature(dt) {
-    const heat = currentGhz() ** 2 * HEAT_PER_GHZ2 * relicMods.heat;
-    const target = AMBIENT - relicMods.ambient + heat / currentCooling();
-    temperature += (target - temperature) * (1 - Math.exp(-TEMP_RESPONSE * relicMods.inertia * dt));
+	const heat = currentGhz() ** 2 * HEAT_PER_GHZ2 * relicMods.heat;
+	const target = AMBIENT - relicMods.ambient + heat / currentCooling();
+	temperature +=
+		(target - temperature) *
+		(1 - Math.exp(-TEMP_RESPONSE * relicMods.inertia * dt));
 }
 
 function showTemperature() {
-    temperatureEl.textContent = Math.round(temperature);
+	temperatureEl.textContent = Math.round(temperature);
 }
 
 function checkGameOver(dt) {
-    const limit = MAX_TEMP + relicMods.maxTemp;
-    const warnAt = WARN_START + relicMods.maxTemp;
-    const heat = Math.min(1, Math.max(0, (temperature - warnAt) / (limit - warnAt)));
-    heatOverlay.style.opacity = heat;
-    if (Math.round(temperature) >= limit) {
-        if (meltdown === null) {
-            sfx.overheat(heat);
-            meltdown = MELTDOWN_SECONDS + relicMods.meltdown;
-            heatOverlay.classList.add("flashing");
-            meltdownWarning.hidden = false;
-        }
+	const limit = MAX_TEMP + relicMods.maxTemp;
+	const warnAt = WARN_START + relicMods.maxTemp;
+	const heat = Math.min(
+		1,
+		Math.max(0, (temperature - warnAt) / (limit - warnAt)),
+	);
+	heatOverlay.style.opacity = heat;
+	if (Math.round(temperature) >= limit) {
+		if (meltdown === null) {
+			sfx.overheat(heat);
+			meltdown = MELTDOWN_SECONDS + relicMods.meltdown;
+			heatOverlay.classList.add("flashing");
+			meltdownWarning.hidden = false;
+		}
 
-        meltdown -= dt;
-        meltdownCount.textContent = Math.max(0, meltdown).toFixed(1) + "s";
+		meltdown -= dt;
+		meltdownCount.textContent = Math.max(0, meltdown).toFixed(1) + "s";
 
-        if (meltdown <= 0) {
-            if (revivesUsed < relicMods.revive) {
-                revivesUsed++;
-                temperature = limit - 40;
-                meltdown = null;
-                heatOverlay.classList.remove("flashing");
-                meltdownWarning.hidden = true;
-                return;
-            }
-            sfx.gameOver();
-            dead = true;
-            heatOverlay.classList.remove("flashing");
-            meltdownWarning.hidden = true;
-            document.getElementById("finalCash").textContent = "$" + Math.floor(cash).toLocaleString();
-            document.getElementById("finalGhz").textContent = bestGhz.toFixed(1) + " GHz";
-            document.getElementById("gameOver").hidden = false;
-        }
-    } else if (meltdown !== null) {
-        meltdown = null;
-        heatOverlay.classList.remove("flashing");
-        meltdownWarning.hidden = true;
-    }
+		if (meltdown <= 0) {
+			if (revivesUsed < relicMods.revive) {
+				revivesUsed++;
+				temperature = limit - 40;
+				meltdown = null;
+				heatOverlay.classList.remove("flashing");
+				meltdownWarning.hidden = true;
+				return;
+			}
+			sfx.gameOver();
+			dead = true;
+			heatOverlay.classList.remove("flashing");
+			meltdownWarning.hidden = true;
+			document.getElementById("finalCash").textContent =
+				"$" + Math.floor(cash).toLocaleString();
+			document.getElementById("finalGhz").textContent =
+				bestGhz.toFixed(1) + " GHz";
+			document.getElementById("gameOver").hidden = false;
+		}
+	} else if (meltdown !== null) {
+		meltdown = null;
+		heatOverlay.classList.remove("flashing");
+		meltdownWarning.hidden = true;
+	}
 }
 
 document.getElementById("restart").addEventListener("click", () => {
-    location.reload();
+	location.reload();
 });
 
 setInterval(() => {
-    if (dead) return;
+	if (dead) return;
 
-    cash += moneyPerSecond() * 0.02;
-    updateTemperature(0.02);
-    checkGameOver(0.02);
+	cash += moneyPerSecond() * 0.02;
+	updateTemperature(0.02);
+	checkGameOver(0.02);
 
-    showCash();
-    showTemperature();
-    showPerSecond();
-    updateAffordability();
+	showCash();
+	showTemperature();
+	showPerSecond();
+	updateAffordability();
 }, 20);
 
 showShop();
@@ -375,43 +543,49 @@ tooltip.id = "tooltip";
 document.body.appendChild(tooltip);
 
 function tooltipFor(target) {
-    const row = target.closest(".upgradeRow");
-    if (!row) return null;
+	const row = target.closest(".upgradeRow");
+	if (!row) return null;
 
-    const key = row.dataset.category;
-    const tier = target.closest(".tier");
-    const index = tier ? [...tier.parentElement.children].indexOf(tier) : levels[key];
+	const key = row.dataset.category;
+	const tier = target.closest(".tier");
+	const index = tier
+		? [...tier.parentElement.children].indexOf(tier)
+		: levels[key];
 
-    const item = shopData[key].items[index];
-    if (!item) return null;
+	const item = shopData[key].items[index];
+	if (!item) return null;
 
-    const [name, cost] = item;
-    const status = index < levels[key] ? "Owned" : `$${price(cost).toLocaleString()}`;
-    return `<strong>${name}</strong><p>${descriptions[name] ?? ""}</p><span>${status}</span>`;
+	const [name, cost] = item;
+	const status =
+		index < levels[key] ? "Owned" : `$${price(cost).toLocaleString()}`;
+	return `<strong>${name}</strong><p>${descriptions[name] ?? ""}</p><span>${status}</span>`;
 }
 
 shopItems.addEventListener("mouseover", (event) => {
-    const html = tooltipFor(event.target);
-    if (html) {
-        tooltip.innerHTML = html;
-        tooltip.style.display = "block";
-    } else {
-        tooltip.style.display = "none";
-    }
+	const html = tooltipFor(event.target);
+	if (html) {
+		tooltip.innerHTML = html;
+		tooltip.style.display = "block";
+	} else {
+		tooltip.style.display = "none";
+	}
 });
 
 shopItems.addEventListener("mousemove", (event) => {
-    let left = event.clientX - tooltip.offsetWidth - 16;
-    if (left < 8) left = event.clientX + 16;
-    let top = event.clientY - tooltip.offsetHeight / 2;
-    top = Math.max(8, Math.min(top, window.innerHeight - tooltip.offsetHeight - 8));
+	let left = event.clientX - tooltip.offsetWidth - 16;
+	if (left < 8) left = event.clientX + 16;
+	let top = event.clientY - tooltip.offsetHeight / 2;
+	top = Math.max(
+		8,
+		Math.min(top, window.innerHeight - tooltip.offsetHeight - 8),
+	);
 
-    tooltip.style.left = `${left}px`;
-    tooltip.style.top = `${top}px`;
+	tooltip.style.left = `${left}px`;
+	tooltip.style.top = `${top}px`;
 });
 
 shopItems.addEventListener("mouseleave", () => {
-    tooltip.style.display = "none";
+	tooltip.style.display = "none";
 });
 
 const RELIC_SLOTS = 4;
@@ -431,155 +605,176 @@ const relicIcon = (id) => `assets/img/relics/${id}.svg`;
 const cap = (text) => text[0].toUpperCase() + text.slice(1);
 
 function pickRelics(count) {
-    let pool = Object.keys(relics).filter((id) => !ownedRelics.includes(id));
-    const fresh = pool.filter((id) => !offer.includes(id));
-    if (fresh.length >= count) pool = fresh;
+	let pool = Object.keys(relics).filter((id) => !ownedRelics.includes(id));
+	const fresh = pool.filter((id) => !offer.includes(id));
+	if (fresh.length >= count) pool = fresh;
 
-    const picked = [];
-    while (picked.length < count && pool.length) {
-        const total = pool.reduce((sum, id) => sum + RARITY_WEIGHT[relics[id].rarity], 0);
-        let roll = Math.random() * total;
-        const index = pool.findIndex((id) => (roll -= RARITY_WEIGHT[relics[id].rarity]) < 0);
-        picked.push(pool.splice(Math.max(0, index), 1)[0]);
-    }
-    while (picked.length < count) picked.push(null);
-    return picked;
+	const picked = [];
+	while (picked.length < count && pool.length) {
+		const total = pool.reduce(
+			(sum, id) => sum + RARITY_WEIGHT[relics[id].rarity],
+			0,
+		);
+		let roll = Math.random() * total;
+		const index = pool.findIndex(
+			(id) => (roll -= RARITY_WEIGHT[relics[id].rarity]) < 0,
+		);
+		picked.push(pool.splice(Math.max(0, index), 1)[0]);
+	}
+	while (picked.length < count) picked.push(null);
+	return picked;
 }
 
 function renderRelicShop() {
-    relicSlotsEl.innerHTML = offer
-        .map((id) => {
-            if (!id) {
-                return `<div class="relicSlot sold">
+	relicSlotsEl.innerHTML = offer
+		.map((id) => {
+			if (!id) {
+				return `<div class="relicSlot sold">
                     <span class="relicIcon"></span>
                     <span class="relicName">Sold</span>
                     <span class="relicPrice">&nbsp;</span>
                 </div>`;
-            }
-            const relic = relics[id];
-            return `<button class="relicSlot rarity-${relic.rarity}" data-id="${id}">
+			}
+			const relic = relics[id];
+			return `<button class="relicSlot rarity-${relic.rarity}" data-id="${id}">
                 <span class="relicIcon" style="background-image:url('${relicIcon(id)}')"></span>
                 <span class="relicName">${relic.name}</span>
                 <span class="relicPrice">$${relic.cost.toLocaleString()}</span>
             </button>`;
-        })
-        .join("");
+		})
+		.join("");
 
-    rerollBtn.innerHTML = `<span>REROLL</span><b>$${rerollCost.toLocaleString()}</b>`;
-    updateRelicAffordability();
+	rerollBtn.innerHTML = `<span>REROLL</span><b>$${rerollCost.toLocaleString()}</b>`;
+	updateRelicAffordability();
 }
 
 function renderOwnedRelics() {
-    ownedRelicsEl.innerHTML = ownedRelics
-        .map((id) => `<div class="ownedRelic rarity-${relics[id].rarity}" data-id="${id}"
-            style="background-image:url('${relicIcon(id)}')"></div>`)
-        .join("");
+	ownedRelicsEl.innerHTML = ownedRelics
+		.map(
+			(
+				id,
+			) => `<div class="ownedRelic rarity-${relics[id].rarity}" data-id="${id}"
+            style="background-image:url('${relicIcon(id)}')"></div>`,
+		)
+		.join("");
 }
 
 function updateRelicAffordability() {
-    relicSlotsEl.querySelectorAll(".relicSlot[data-id]").forEach((el) => {
-        el.classList.toggle("affordable", cash >= relics[el.dataset.id].cost);
-    });
-    rerollBtn.classList.toggle("affordable", cash >= rerollCost);
+	relicSlotsEl.querySelectorAll(".relicSlot[data-id]").forEach((el) => {
+		el.classList.toggle("affordable", cash >= relics[el.dataset.id].cost);
+	});
+	rerollBtn.classList.toggle("affordable", cash >= rerollCost);
 }
 
 function refreshRelics() {
-    offer = pickRelics(RELIC_SLOTS + relicMods.slots);
-    relicTimeLeft = REFRESH_SECONDS * relicMods.refresh;
-    renderRelicShop();
+	offer = pickRelics(RELIC_SLOTS + relicMods.slots);
+	relicTimeLeft = REFRESH_SECONDS * relicMods.refresh;
+	renderRelicShop();
 }
 
 function rerollRelics() {
-    if (dead) return;
-    if (cash < rerollCost) { sfx.deny(); return; }
-    sfx.reroll();
-    cash -= rerollCost;
-    rerollCost = Math.ceil((rerollCost * 1.5) / 50) * 50;
-    showCash();
-    refreshRelics();
-    tooltip.style.display = "none";
+	if (dead) return;
+	if (cash < rerollCost) {
+		sfx.deny();
+		return;
+	}
+	sfx.reroll();
+	cash -= rerollCost;
+	rerollCost = Math.ceil((rerollCost * 1.5) / 50) * 50;
+	showCash();
+	refreshRelics();
+	tooltip.style.display = "none";
 }
 
 function buyRelic(id) {
-    const relic = relics[id];
-    if (dead || !relic) return;
-    if (cash < relic.cost) { sfx.deny(); return; }
-    sfx.relic();
+	const relic = relics[id];
+	if (dead || !relic) return;
+	if (cash < relic.cost) {
+		sfx.deny();
+		return;
+	}
+	sfx.relic();
 
-    const oldRefresh = relicMods.refresh;
+	const oldRefresh = relicMods.refresh;
 
-    cash -= relic.cost;
-    ownedRelics.push(id);
-    offer[offer.indexOf(id)] = null;
+	cash -= relic.cost;
+	ownedRelics.push(id);
+	offer[offer.indexOf(id)] = null;
 
-    applyRelics();
+	applyRelics();
 
-    relicTimeLeft *= relicMods.refresh / oldRefresh;
+	relicTimeLeft *= relicMods.refresh / oldRefresh;
 
-    showShop();
-    showCash();
-    showPerSecond();
-    renderRelicShop();
-    renderOwnedRelics();
-    tooltip.style.display = "none";
+	showShop();
+	showCash();
+	showPerSecond();
+	renderRelicShop();
+	renderOwnedRelics();
+	tooltip.style.display = "none";
 }
 
 relicSlotsEl.addEventListener("click", (event) => {
-    const slot = event.target.closest(".relicSlot[data-id]");
-    if (slot) buyRelic(slot.dataset.id);
+	const slot = event.target.closest(".relicSlot[data-id]");
+	if (slot) buyRelic(slot.dataset.id);
 });
 
 rerollBtn.addEventListener("click", rerollRelics);
 
 function formatTime(seconds) {
-    const total = Math.ceil(Math.max(0, seconds));
-    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}s`;
+	const total = Math.ceil(Math.max(0, seconds));
+	return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}s`;
 }
 
 let lastRelicTick = performance.now();
 setInterval(() => {
-    const now = performance.now();
-    const dt = Math.min((now - lastRelicTick) / 1000, 1);
-    lastRelicTick = now;
-    if (dead) return;
-    sfx.hum(currentGhz());
+	const now = performance.now();
+	const dt = Math.min((now - lastRelicTick) / 1000, 1);
+	lastRelicTick = now;
+	if (dead) return;
+	sfx.hum(currentGhz());
 
-    relicTimeLeft -= dt;
-    if (relicTimeLeft <= 0) { refreshRelics(); sfx.refresh(); }
+	relicTimeLeft -= dt;
+	if (relicTimeLeft <= 0) {
+		refreshRelics();
+		sfx.refresh();
+	}
 
-    relicTimerEl.textContent = formatTime(relicTimeLeft);
-    updateRelicAffordability();
+	relicTimerEl.textContent = formatTime(relicTimeLeft);
+	updateRelicAffordability();
 }, 100);
 
 function relicTipHtml(id, owned) {
-    const relic = relics[id];
-    const status = owned ? "Owned" : "$" + relic.cost.toLocaleString();
-    return `<strong>${relic.name}</strong><p>${relic.desc}</p><span>${cap(relic.rarity)}: ${status}</span>`;
+	const relic = relics[id];
+	const status = owned ? "Owned" : "$" + relic.cost.toLocaleString();
+	return `<strong>${relic.name}</strong><p>${relic.desc}</p><span>${cap(relic.rarity)}: ${status}</span>`;
 }
 
 function moveTooltip(event) {
-    let left = event.clientX - tooltip.offsetWidth - 16;
-    if (left < 8) left = event.clientX + 16;
-    let top = event.clientY - tooltip.offsetHeight / 2;
-    top = Math.max(8, Math.min(top, window.innerHeight - tooltip.offsetHeight - 8));
-    tooltip.style.left = `${left}px`;
-    tooltip.style.top = `${top}px`;
+	let left = event.clientX - tooltip.offsetWidth - 16;
+	if (left < 8) left = event.clientX + 16;
+	let top = event.clientY - tooltip.offsetHeight / 2;
+	top = Math.max(
+		8,
+		Math.min(top, window.innerHeight - tooltip.offsetHeight - 8),
+	);
+	tooltip.style.left = `${left}px`;
+	tooltip.style.top = `${top}px`;
 }
 
 function hookRelicTooltip(container, owned) {
-    container.addEventListener("mouseover", (event) => {
-        const el = event.target.closest("[data-id]");
-        if (!el) {
-            tooltip.style.display = "none";
-            return;
-        }
-        tooltip.innerHTML = relicTipHtml(el.dataset.id, owned);
-        tooltip.style.display = "block";
-    });
-    container.addEventListener("mousemove", moveTooltip);
-    container.addEventListener("mouseleave", () => {
-        tooltip.style.display = "none";
-    });
+	container.addEventListener("mouseover", (event) => {
+		const el = event.target.closest("[data-id]");
+		if (!el) {
+			tooltip.style.display = "none";
+			return;
+		}
+		tooltip.innerHTML = relicTipHtml(el.dataset.id, owned);
+		tooltip.style.display = "block";
+	});
+	container.addEventListener("mousemove", moveTooltip);
+	container.addEventListener("mouseleave", () => {
+		tooltip.style.display = "none";
+	});
 }
 
 hookRelicTooltip(relicSlotsEl, false);
