@@ -27,11 +27,11 @@ const shopData = {
     cpu: {
         icon: "assets/img/cpu.svg",
         items: [
-            ["Bintel b3 4300",                    4000,      3.8,     1.5],
-            ["Bintel b5 9700",                   17000,      4.2,       2],
-            ["Bintel b7 10700",                  50000,      4.6,       3],
-            ["Bintel b9 14900",                 125000,      5.0,       5],
-            ["Bintel b7 10700",                  50000,      4.6,       3],
+            ["Bintel b3 4300",                    3000,      3.8,     1.5],
+            ["Bintel b5 9700",                   12000,      4.2,       2],
+            ["Bintel b7 10700",                  20000,      4.6,       3],
+            ["Bintel b9 14900",                  40000,      5.0,       5],
+            ["Bintel b7 10700",                  75000,      4.6,       3],
             ["Bintel b9 14900",                 125000,      5.0,       5],
             ["Piezen 5",                        350000,      5.5,       8],
             ["Piezen 7",                        850000,      6.0,      12],
@@ -87,18 +87,17 @@ const relics = {
     peaBag:       { name: "Frozen Pea Bag",      rarity: "uncommon", cost: 40000,  desc: "+35% cooling.",                                      effect: { cooling: 1.35 } },
     goldCalc:     { name: "Golden Calculator",   rarity: "uncommon", cost: 60000,  desc: "+40% cash per second.",                              effect: { income: 1.4 } },
     acUnit:       { name: "Window AC Unit",      rarity: "uncommon", cost: 90000,  desc: "The room is 8° colder.",                             effect: { ambient: 8 } },
-    turboKey:     { name: "Turbo Key",           rarity: "rare",     cost: 250000, desc: "+0.5 GHz max speed.",                                effect: { maxGhz: 0.5 } },
-    goldPins:     { name: "Gold Plated Pins",    rarity: "rare",     cost: 400000, desc: "+75% cash per second, but 10% more heat.",           effect: { income: 1.75, heat: 1.1 } },
-    charm:        { name: "Overclocker's Charm", rarity: "rare",     cost: 800000, desc: "+1.0 GHz max speed, but 20% more heat.",             effect: { maxGhz: 1, heat: 1.2 } },
+    goldPins:     { name: "Gold Plated Pins",    rarity: "rare",     cost: 290000, desc: "+75% cash per second, but 10% more heat.",           effect: { income: 1.75, heat: 1.1 } },
+    stickyNote:     { name: "Sticky Note",            rarity: "common",   cost: 7000,    desc: "+1 second on the shutdown countdown.",               effect: { meltdown: 1 } },
+
 };
 
 const ownedRelics = [];
-let baseMaxGhz = 5.0;
-let relicMods = { income: 1, cooling: 1, heat: 1, maxGhz: 0, meltdown: 0, ambient: 0 };
+let relicMods = { income: 1, cooling: 1, heat: 1, meltdown: 0, ambient: 0 };
 
 function applyRelics() {
-    const mods = { income: 1, cooling: 1, heat: 1, maxGhz: 0, meltdown: 0, ambient: 0 };
-    const additive = ["maxGhz", "meltdown", "ambient"];
+    const mods = { income: 1, cooling: 1, heat: 1, meltdown: 0, ambient: 0 };
+    const additive = [ "meltdown", "ambient"];
 
     for (const id of ownedRelics) {
         for (const [key, value] of Object.entries(relics[id].effect)) {
@@ -108,7 +107,6 @@ function applyRelics() {
     }
 
     relicMods = mods;
-    maxGHz = baseMaxGhz + mods.maxGhz;
 }
 
 
@@ -222,7 +220,6 @@ function buy(key) {
     cash -= next[1];
 
     if (key === "cpu") {
-        baseMaxGhz = next[2];
         cashMultiplier = next[3];
         applyRelics();
     }
@@ -503,7 +500,7 @@ setInterval(() => {
 function relicTipHtml(id, owned) {
     const relic = relics[id];
     const status = owned ? "Owned" : "$" + relic.cost.toLocaleString();
-    return `<strong>${relic.name}</strong><p>${relic.desc}</p><span>${cap(relic.rarity)} - ${status}</span>`;
+    return `<strong>${relic.name}</strong><p>${relic.desc}</p><span>${cap(relic.rarity)}: ${status}</span>`;
 }
 
 function moveTooltip(event) {
