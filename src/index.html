@@ -17,7 +17,12 @@
         </div>
 
         <div id="cpuArea">
-            <img id="cpu" src="assets/img/cpu.svg" draggable="false">
+            <div id="cpu">
+                <div id="card">
+                    <img id="front" draggable="false">
+                    <div id="back"></div>
+                </div>
+            </div>
             <div id="perSecond">$0/s</div>
         </div>
         <div id="ownedRelics"></div>
@@ -25,6 +30,7 @@
             <button id="decreaseSpeed">
                 <img src="assets/img/arrow.svg" draggable="false">
             </button>
+            <button id="flip">FLIP</button>
             <button id="increaseSpeed">
                 <img src="assets/img/arrow.svg" draggable="false">
             </button>
