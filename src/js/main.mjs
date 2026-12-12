@@ -89,15 +89,38 @@ const relics = {
     acUnit:       { name: "Window AC Unit",      rarity: "uncommon", cost: 90000,  desc: "The room is 8° colder.",                             effect: { ambient: 8 } },
     goldPins:     { name: "Gold Plated Pins",    rarity: "rare",     cost: 290000, desc: "+75% cash per second, but 10% more heat.",           effect: { income: 1.75, heat: 1.1 } },
     stickyNote:     { name: "Sticky Note",            rarity: "common",   cost: 7000,    desc: "+1 second on the shutdown countdown.",               effect: { meltdown: 1 } },
-
+    pocketChange:  { name: "Pocket Change",      rarity: "common",   cost: 4000,    desc: "+$50 cash per second, even at 0 GHz.",                          effect: { passive: 50 } },
+    eggTimer:      { name: "Egg Timer",          rarity: "common",   cost: 6000,    desc: "The relic shop refreshes 15% faster.",                          effect: { refresh: 0.85 } },
+    rubberDuck:    { name: "Rubber Duck",        rarity: "common",   cost: 9000,    desc: "Survive 5° hotter before shutdown.",                            effect: { maxTemp: 5 } },
+    heatSponge:    { name: "Heat Sponge",        rarity: "common",   cost: 7500,    desc: "Temperature changes 20% slower.",                               effect: { inertia: 0.8 } },
+    hotSauce:      { name: "Hot Sauce",          rarity: "common",   cost: 7000,    desc: "+4% cash per second for every 10° above room temperature.",     effect: { hotIncome: 0.04 } },
+    couponBook:    { name: "Coupon Book",        rarity: "common",   cost: 8000,    desc: "Upgrades cost 10% less.",                                       effect: { discount: 0.9 } },
+    loyaltyCard:   { name: "Loyalty Card",       rarity: "uncommon", cost: 50000,   desc: "Upgrades cost 15% less.",                                       effect: { discount: 0.85 } },
+    displayCase:   { name: "Display Case",       rarity: "uncommon", cost: 80000,   desc: "The relic shop offers 1 extra relic.",                          effect: { slots: 1 } },
+    secondWind:    { name: "Second Wind",        rarity: "rare",     cost: 350000,  desc: "Survive one shutdown. It cools you 40° below the limit.",       effect: { revive: 1 } },
+    nineLives:     { name: "Nine Lives",         rarity: "rare",     cost: 1500000, desc: "Survive two more shutdowns.",                                   effect: { revive: 2 } },
+    wholesale:     { name: "Wholesale Contract", rarity: "rare",     cost: 700000,  desc: "Upgrades cost 40% less.",                                       effect: { discount: 0.6 } },
+    blackMarket:   { name: "Black Market",       rarity: "rare",     cost: 600000,  desc: "The relic shop offers 1 extra relic and refreshes 30% faster.", effect: { slots: 1, refresh: 0.7 } },
+    
 };
 
 const ownedRelics = [];
-let relicMods = { income: 1, cooling: 1, heat: 1, meltdown: 0, ambient: 0 };
+let baseMaxGhz = 3.0;
+const blankMods = () => ({
+    income: 1, cooling: 1, heat: 1, discount: 1, inertia: 1, refresh: 1,
+    maxGhz: 0, meltdown: 0, ambient: 0, passive: 0, interest: 0,
+    hotIncome: 0, refund: 0, maxTemp: 0, revive: 0, slots: 0,
+});
+const additive = ["maxGhz", "meltdown", "ambient", "passive", "interest",
+                  "hotIncome", "refund", "maxTemp", "revive", "slots"];
+
+let relicMods = blankMods();
+let revivesUsed = 0;
+
+const price = (cost) => Math.ceil(cost * Math.max(0.3, relicMods.discount));
 
 function applyRelics() {
-    const mods = { income: 1, cooling: 1, heat: 1, meltdown: 0, ambient: 0 };
-    const additive = [ "meltdown", "ambient"];
+    const mods = blankMods();
 
     for (const id of ownedRelics) {
         for (const [key, value] of Object.entries(relics[id].effect)) {
@@ -107,8 +130,8 @@ function applyRelics() {
     }
 
     relicMods = mods;
+    maxGHz = baseMaxGhz + mods.maxGhz;
 }
-
 
 const AMBIENT = 30;
 const HEAT_PER_GHZ2 = 12;
@@ -136,7 +159,7 @@ let temperature = AMBIENT;
 
 export let dead = false;
 export let maxGHz = 3.0;
-let cash = 99999999;
+let cash = 99999999999;
 let cashMultiplier = 1;
 const levels = Object.fromEntries(Object.keys(shopData).map((key) => [key, 0]));
 
@@ -191,7 +214,7 @@ function showShop() {
                 <span class="upgradeIcon" style="background-image:url('assets/img/${key}-${Math.min(level + 1, count)}.svg')"></span>
                 <span class="upgradeInfo">
                     <span class="upgradePrice">${
-                        maxed ? "MAX" : "$" + cost.toLocaleString()
+                        maxed ? "MAX" : "$" + price(cost).toLocaleString()
                     }</span>
                     <span class="upgradeName">${name}</span>
                 </span>
@@ -207,7 +230,7 @@ function updateAffordability() {
     shopItems.querySelectorAll(".upgradeRow").forEach((row) => {
         const key = row.dataset.category;
         const next = shopData[key].items[levels[key]];
-        row.classList.toggle("affordable", Boolean(next) && cash >= next[1]);
+        row.classList.toggle("affordable", Boolean(next) && cash >= price(next[1]));
     });
 }
 
@@ -215,11 +238,14 @@ function buy(key) {
     if (dead) return;
     bestGhz = Math.max(bestGhz, currentGhz());
     const next = shopData[key].items[levels[key]];
-    if (!next || cash < next[1]) return;
-
-    cash -= next[1];
+    if (!next) return;
+    const cost = price(next[1]);
+    if (cash < cost) return;
+    cash -= cost;
+    cash += cost * relicMods.refund;
 
     if (key === "cpu") {
+        baseMaxGhz = next[2];
         cashMultiplier = next[3];
         applyRelics();
     }
@@ -246,7 +272,9 @@ const perSecondEl = document.getElementById("perSecond");
 
 function moneyPerSecond() {
     const ghz = parseFloat(document.getElementById("ghz").textContent) || 0;
-    return Math.floor(ghz * ghz * cashMultiplier * relicMods.income * 25 + 0.000001);
+    const hot = 1 + (relicMods.hotIncome * Math.max(0, temperature - AMBIENT)) / 10;
+    const earned = ghz * ghz * cashMultiplier * relicMods.income * hot * 25;
+    return Math.floor(earned + relicMods.passive + cash * relicMods.interest + 0.000001);
 }
 
 function showPerSecond() {
@@ -271,7 +299,7 @@ function currentCooling() {
 function updateTemperature(dt) {
     const heat = currentGhz() ** 2 * HEAT_PER_GHZ2 * relicMods.heat;
     const target = AMBIENT - relicMods.ambient + heat / currentCooling();
-    temperature += (target - temperature) * (1 - Math.exp(-TEMP_RESPONSE * dt));
+    temperature += (target - temperature) * (1 - Math.exp(-TEMP_RESPONSE * relicMods.inertia * dt));
 }
 
 function showTemperature() {
@@ -279,10 +307,12 @@ function showTemperature() {
 }
 
 function checkGameOver(dt) {
-    const heat = Math.min(1, Math.max(0, (temperature - WARN_START) / (MAX_TEMP - WARN_START)));
+    const limit = MAX_TEMP + relicMods.maxTemp;
+    const warnAt = WARN_START + relicMods.maxTemp;
+    const heat = Math.min(1, Math.max(0, (temperature - warnAt) / (limit - warnAt)));
     heatOverlay.style.opacity = heat;
 
-    if (Math.round(temperature) >= MAX_TEMP) {
+    if (Math.round(temperature) >= limit) {
         if (meltdown === null) {
             meltdown = MELTDOWN_SECONDS + relicMods.meltdown;
             heatOverlay.classList.add("flashing");
@@ -293,6 +323,15 @@ function checkGameOver(dt) {
         meltdownCount.textContent = Math.max(0, meltdown).toFixed(1) + "s";
 
         if (meltdown <= 0) {
+            if (revivesUsed < relicMods.revive) {
+                revivesUsed++;
+                temperature = limit - 40;
+                meltdown = null;
+                heatOverlay.classList.remove("flashing");
+                meltdownWarning.hidden = true;
+                return;
+            }
+
             dead = true;
             heatOverlay.classList.remove("flashing");
             meltdownWarning.hidden = true;
@@ -344,7 +383,7 @@ function tooltipFor(target) {
     if (!item) return null;
 
     const [name, cost] = item;
-    const status = index < levels[key] ? "Owned" : `$${cost.toLocaleString()}`;
+    const status = index < levels[key] ? "Owned" : `$${price(cost).toLocaleString()}`;
     return `<strong>${name}</strong><p>${descriptions[name] ?? ""}</p><span>${status}</span>`;
 }
 
@@ -442,8 +481,8 @@ function updateRelicAffordability() {
 }
 
 function refreshRelics() {
-    offer = pickRelics(RELIC_SLOTS);
-    relicTimeLeft = REFRESH_SECONDS;
+    offer = pickRelics(RELIC_SLOTS + relicMods.slots);
+    relicTimeLeft = REFRESH_SECONDS * relicMods.refresh;
     renderRelicShop();
 }
 
@@ -460,12 +499,19 @@ function buyRelic(id) {
     const relic = relics[id];
     if (dead || !relic || cash < relic.cost) return;
 
+    const oldRefresh = relicMods.refresh;
+
     cash -= relic.cost;
     ownedRelics.push(id);
     offer[offer.indexOf(id)] = null;
 
     applyRelics();
+
+    relicTimeLeft *= relicMods.refresh / oldRefresh;
+
+    showShop();
     showCash();
+    showPerSecond();
     renderRelicShop();
     renderOwnedRelics();
     tooltip.style.display = "none";
