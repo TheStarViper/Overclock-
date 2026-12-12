@@ -1,4 +1,5 @@
 import { maxGHz, dead } from "../JS/main.mjs";
+import { sfx } from "./sfx.mjs";
 
 const STEP = 0.2;
 const TICK_MS = 2;
@@ -9,12 +10,16 @@ let ghz = 0;
 let target = 0;
 
 function faster() {
+    const before = target;
     if (dead) return;
     target = Math.min(maxGHz, target + STEP);
+    target === before ? sfx.deny() : sfx.arrow(true, target);
 }
 
 function slower() {
+    const before = target;
     target = Math.max(0, target - STEP);
+    target === before ? sfx.deny() : sfx.arrow(true, target);
 }
 
 function tick() {

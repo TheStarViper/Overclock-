@@ -1,3 +1,5 @@
+import { sfx } from "./sfx.mjs";
+
 const shopData = {
     cooler: {
         icon: "assets/img/cooler.svg",
@@ -240,7 +242,8 @@ function buy(key) {
     const next = shopData[key].items[levels[key]];
     if (!next) return;
     const cost = price(next[1]);
-    if (cash < cost) return;
+   if (cash < cost) { sfx.deny(); return; }
+    sfx.buy(levels[key]);
     cash -= cost;
     cash += cost * relicMods.refund;
 
@@ -311,9 +314,9 @@ function checkGameOver(dt) {
     const warnAt = WARN_START + relicMods.maxTemp;
     const heat = Math.min(1, Math.max(0, (temperature - warnAt) / (limit - warnAt)));
     heatOverlay.style.opacity = heat;
-
     if (Math.round(temperature) >= limit) {
         if (meltdown === null) {
+            sfx.overheat(heat);
             meltdown = MELTDOWN_SECONDS + relicMods.meltdown;
             heatOverlay.classList.add("flashing");
             meltdownWarning.hidden = false;
@@ -331,7 +334,7 @@ function checkGameOver(dt) {
                 meltdownWarning.hidden = true;
                 return;
             }
-
+            sfx.gameOver();
             dead = true;
             heatOverlay.classList.remove("flashing");
             meltdownWarning.hidden = true;
@@ -487,7 +490,9 @@ function refreshRelics() {
 }
 
 function rerollRelics() {
-    if (dead || cash < rerollCost) return;
+    if (dead) return;
+    if (cash < rerollCost) { sfx.deny(); return; }
+    sfx.reroll();
     cash -= rerollCost;
     rerollCost = Math.ceil((rerollCost * 1.5) / 50) * 50;
     showCash();
@@ -497,7 +502,9 @@ function rerollRelics() {
 
 function buyRelic(id) {
     const relic = relics[id];
-    if (dead || !relic || cash < relic.cost) return;
+    if (dead || !relic) return;
+    if (cash < relic.cost) { sfx.deny(); return; }
+    sfx.relic();
 
     const oldRefresh = relicMods.refresh;
 
@@ -535,9 +542,10 @@ setInterval(() => {
     const dt = Math.min((now - lastRelicTick) / 1000, 1);
     lastRelicTick = now;
     if (dead) return;
+    sfx.hum(currentGhz());
 
     relicTimeLeft -= dt;
-    if (relicTimeLeft <= 0) refreshRelics();
+    if (relicTimeLeft <= 0) { refreshRelics(); sfx.refresh(); }
 
     relicTimerEl.textContent = formatTime(relicTimeLeft);
     updateRelicAffordability();
