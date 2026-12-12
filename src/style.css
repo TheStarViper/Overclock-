@@ -25,7 +25,6 @@
 
 img {
     -webkit-user-drag: none;
-    user-select: none;
 }
 
 ::selection {
@@ -51,25 +50,23 @@ button {
     font-family: inherit;
 }
 
-#gameOver { position: fixed; top: 0; left: 0; }
-
-#CPUbg {
+#CPUbg,
+.ripple {
     position: fixed;
-    width: 2000px;
-    height: 2000px;
     translate: -50% -50%;
     z-index: -1;
     pointer-events: none;
 }
 
+#CPUbg {
+    width: 2000px;
+    height: 2000px;
+}
+
 .ripple {
-    position: fixed;
     width: 80px;
     height: 80px;
     border: 3px solid rgba(255, 225, 160, 0.6);
-    translate: -50% -50%;
-    z-index: -1;
-    pointer-events: none;
 }
 
 #game {
@@ -99,7 +96,9 @@ button {
     gap: 0;
 }
 
-#increaseSpeed img { transform: scaleX(-1); }
+#increaseSpeed img {
+    transform: scaleX(-1);
+}
 
 #cpuArea {
     grid-area: cpu;
@@ -111,8 +110,37 @@ button {
     gap: 20px;
 }
 
+/* ---------- Flip card ---------- */
+
 #cpu {
     width: 300px;
+    aspect-ratio: 1;
+    perspective: 900px;
+}
+
+#card {
+    position: relative;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+#card.flipped {
+    transform: rotateY(180deg);
+}
+
+#card > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    image-rendering: pixelated;
+}
+
+#back {
+    transform: rotateY(180deg);
+    background-size: 100%;
 }
 
 #perSecond {
@@ -183,6 +211,14 @@ button {
     background: var(--red);
     border-radius: 0 8px 8px 0;
     border-left: 3px solid var(--edge);
+}
+
+#controls #flip {
+    width: 120px;
+    background: var(--orange);
+    color: var(--ink);
+    border-left: 3px solid var(--edge);
+    border-right: 3px solid var(--edge);
 }
 
 #btcDisplay,
@@ -430,8 +466,14 @@ button {
 }
 
 @keyframes heatFlash {
-    0%, 100% { opacity: 0.25; }
-    50%      { opacity: 0.95; }
+    0%,
+    100% {
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 0.95;
+    }
 }
 
 #meltdownWarning {
@@ -573,6 +615,11 @@ button {
 }
 
 @keyframes gameOverIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }

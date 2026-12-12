@@ -1,4 +1,4 @@
-import { maxGHz, dead } from "./main.mjs";
+import { maxGHz, dead } from "../JS/main.mjs";
 
 const STEP = 0.2;
 const TICK_MS = 2;

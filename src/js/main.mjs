@@ -43,6 +43,8 @@ const shopData = {
     },
 };
 
+const cpuImg = document.getElementById("cpu");
+
 const descriptions = {
     "Air Cooling": "A basic fan and heatsink. Enough to keep a stock chip alive.",
     "120mm AIO": "A small liquid loop. Pulls heat off the CPU much faster than air.",
@@ -92,11 +94,16 @@ const heatOverlay = document.getElementById("heatOverlay");
 const meltdownWarning = document.getElementById("meltdownWarning");
 const meltdownCount = document.getElementById("meltdownCount");
 
+const front = document.getElementById("front");
+const back = document.getElementById("back");
+const card = document.getElementById("card");
+document.getElementById("flip").onclick = () => card.classList.toggle("flipped");
+
 let temperature = AMBIENT;
 
 export let dead = false;
 export let maxGHz = 3.0;
-let cash = 9999999999999;
+let cash = 0;
 let cashMultiplier = 1;
 const levels = Object.fromEntries(Object.keys(shopData).map((key) => [key, 0]));
 
@@ -107,6 +114,12 @@ temperatureEl.textContent = temperature;
 
 const BLUE = [21, 101, 184];
 const RED = [201, 52, 63];
+
+function drawCpu() {
+    const p = "assets/img/";
+    front.src = `${p}cpu-${levels.cpu}.svg`;
+    back.style.backgroundImage = `url(${p}cooler-${levels.cooler}.svg),url(${p}interface-${levels.interface}.svg),url(${p}cpu-${levels.cpu}.svg)`;
+}
 
 function tierColor(i, count) {
     const t = count > 1 ? i / (count - 1) : 0;
@@ -142,9 +155,7 @@ function showShop() {
             <button class="upgradeRow${
                 maxed ? " maxed" : ""
             }" data-category="${key}">
-                <span class="upgradeIcon" style="background-image:url('${
-                    data.icon
-                }')"></span>
+                <span class="upgradeIcon" style="background-image:url('assets/img/${key}-${Math.min(level + 1, count)}.svg')"></span>
                 <span class="upgradeInfo">
                     <span class="upgradePrice">${
                         maxed ? "MAX" : "$" + cost.toLocaleString()
@@ -181,6 +192,9 @@ function buy(key) {
     }
 
     levels[key]++;
+
+    drawCpu();
+
     showShop();
     showCash();
     showPerSecond();
@@ -324,3 +338,5 @@ shopItems.addEventListener("mousemove", (event) => {
 shopItems.addEventListener("mouseleave", () => {
     tooltip.style.display = "none";
 });
+
+drawCpu();
