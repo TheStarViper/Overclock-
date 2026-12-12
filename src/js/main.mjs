@@ -31,6 +31,8 @@ const shopData = {
             ["Bintel b5 9700",                   17000,      4.2,       2],
             ["Bintel b7 10700",                  50000,      4.6,       3],
             ["Bintel b9 14900",                 125000,      5.0,       5],
+            ["Bintel b7 10700",                  50000,      4.6,       3],
+            ["Bintel b9 14900",                 125000,      5.0,       5],
             ["Piezen 5",                        350000,      5.5,       8],
             ["Piezen 7",                        850000,      6.0,      12],
             ["Piezen 9",                       2000000,      6.5,      20],
@@ -77,10 +79,43 @@ const descriptions = {
     "Threadfixer 99999": "The final CPU.",
 };
 
+const relics = {
+    luckyPenny:   { name: "Lucky Penny",         rarity: "common",   cost: 5000,   desc: "+15% cash per second.",                              effect: { income: 1.15 } },
+    deskFan:      { name: "Desk Fan",            rarity: "common",   cost: 6000,   desc: "+15% cooling.",                                      effect: { cooling: 1.15 } },
+    heatSticker:  { name: "Heat Sink Sticker",   rarity: "common",   cost: 8000,   desc: "Generate 10% less heat.",                            effect: { heat: 0.9 } },
+    emergencyFuse:{ name: "Emergency Fuse",      rarity: "uncommon", cost: 15000,  desc: "+3 seconds on the shutdown countdown.",              effect: { meltdown: 3 } },
+    peaBag:       { name: "Frozen Pea Bag",      rarity: "uncommon", cost: 40000,  desc: "+35% cooling.",                                      effect: { cooling: 1.35 } },
+    goldCalc:     { name: "Golden Calculator",   rarity: "uncommon", cost: 60000,  desc: "+40% cash per second.",                              effect: { income: 1.4 } },
+    acUnit:       { name: "Window AC Unit",      rarity: "uncommon", cost: 90000,  desc: "The room is 8° colder.",                             effect: { ambient: 8 } },
+    turboKey:     { name: "Turbo Key",           rarity: "rare",     cost: 250000, desc: "+0.5 GHz max speed.",                                effect: { maxGhz: 0.5 } },
+    goldPins:     { name: "Gold Plated Pins",    rarity: "rare",     cost: 400000, desc: "+75% cash per second, but 10% more heat.",           effect: { income: 1.75, heat: 1.1 } },
+    charm:        { name: "Overclocker's Charm", rarity: "rare",     cost: 800000, desc: "+1.0 GHz max speed, but 20% more heat.",             effect: { maxGhz: 1, heat: 1.2 } },
+};
+
+const ownedRelics = [];
+let baseMaxGhz = 5.0;
+let relicMods = { income: 1, cooling: 1, heat: 1, maxGhz: 0, meltdown: 0, ambient: 0 };
+
+function applyRelics() {
+    const mods = { income: 1, cooling: 1, heat: 1, maxGhz: 0, meltdown: 0, ambient: 0 };
+    const additive = ["maxGhz", "meltdown", "ambient"];
+
+    for (const id of ownedRelics) {
+        for (const [key, value] of Object.entries(relics[id].effect)) {
+            if (additive.includes(key)) mods[key] += value;
+            else mods[key] *= value;
+        }
+    }
+
+    relicMods = mods;
+    maxGHz = baseMaxGhz + mods.maxGhz;
+}
+
+
 const AMBIENT = 30;
 const HEAT_PER_GHZ2 = 12;
-const BASE_COOLING = 0.5;
-let bestGhz = 3;
+let bestGhz = 0;
+const BASE_COOLING = 0.9;
 const BASE_INTERFACE = 1;
 const TEMP_RESPONSE = 0.25;
 const MAX_TEMP = 100;
@@ -187,8 +222,9 @@ function buy(key) {
     cash -= next[1];
 
     if (key === "cpu") {
-        maxGHz = next[2];
+        baseMaxGhz = next[2];
         cashMultiplier = next[3];
+        applyRelics();
     }
 
     levels[key]++;
@@ -213,7 +249,7 @@ const perSecondEl = document.getElementById("perSecond");
 
 function moneyPerSecond() {
     const ghz = parseFloat(document.getElementById("ghz").textContent) || 0;
-    return Math.floor(ghz * ghz * cashMultiplier * 25 + 0.000001);
+    return Math.floor(ghz * ghz * cashMultiplier * relicMods.income * 25 + 0.000001);
 }
 
 function showPerSecond() {
@@ -232,12 +268,12 @@ function currentCooling() {
     const paste = levels.interface > 0
         ? shopData.interface.items[levels.interface - 1][2]
         : BASE_INTERFACE;
-    return cooler * paste;
+    return cooler * paste * relicMods.cooling;
 }
 
 function updateTemperature(dt) {
-    const heat = currentGhz() ** 2 * HEAT_PER_GHZ2;
-    const target = AMBIENT + heat / currentCooling();
+    const heat = currentGhz() ** 2 * HEAT_PER_GHZ2 * relicMods.heat;
+    const target = AMBIENT - relicMods.ambient + heat / currentCooling();
     temperature += (target - temperature) * (1 - Math.exp(-TEMP_RESPONSE * dt));
 }
 
@@ -251,7 +287,7 @@ function checkGameOver(dt) {
 
     if (Math.round(temperature) >= MAX_TEMP) {
         if (meltdown === null) {
-            meltdown = MELTDOWN_SECONDS;
+            meltdown = MELTDOWN_SECONDS + relicMods.meltdown;
             heatOverlay.classList.add("flashing");
             meltdownWarning.hidden = false;
         }
@@ -338,5 +374,167 @@ shopItems.addEventListener("mousemove", (event) => {
 shopItems.addEventListener("mouseleave", () => {
     tooltip.style.display = "none";
 });
+
+const RELIC_SLOTS = 4;
+const REFRESH_SECONDS = 180;
+const RARITY_WEIGHT = { common: 6, uncommon: 3, rare: 1 };
+
+let offer = [];
+let rerollCost = 2500;
+let relicTimeLeft = REFRESH_SECONDS;
+
+const relicSlotsEl = document.getElementById("relicSlots");
+const ownedRelicsEl = document.getElementById("ownedRelics");
+const relicTimerEl = document.getElementById("relicTimer");
+const rerollBtn = document.getElementById("rerollBtn");
+
+const relicIcon = (id) => `assets/img/relics/${id}.svg`;
+const cap = (text) => text[0].toUpperCase() + text.slice(1);
+
+function pickRelics(count) {
+    let pool = Object.keys(relics).filter((id) => !ownedRelics.includes(id));
+    const fresh = pool.filter((id) => !offer.includes(id));
+    if (fresh.length >= count) pool = fresh;
+
+    const picked = [];
+    while (picked.length < count && pool.length) {
+        const total = pool.reduce((sum, id) => sum + RARITY_WEIGHT[relics[id].rarity], 0);
+        let roll = Math.random() * total;
+        const index = pool.findIndex((id) => (roll -= RARITY_WEIGHT[relics[id].rarity]) < 0);
+        picked.push(pool.splice(Math.max(0, index), 1)[0]);
+    }
+    while (picked.length < count) picked.push(null);
+    return picked;
+}
+
+function renderRelicShop() {
+    relicSlotsEl.innerHTML = offer
+        .map((id) => {
+            if (!id) {
+                return `<div class="relicSlot sold">
+                    <span class="relicIcon"></span>
+                    <span class="relicName">Sold</span>
+                    <span class="relicPrice">&nbsp;</span>
+                </div>`;
+            }
+            const relic = relics[id];
+            return `<button class="relicSlot rarity-${relic.rarity}" data-id="${id}">
+                <span class="relicIcon" style="background-image:url('${relicIcon(id)}')"></span>
+                <span class="relicName">${relic.name}</span>
+                <span class="relicPrice">$${relic.cost.toLocaleString()}</span>
+            </button>`;
+        })
+        .join("");
+
+    rerollBtn.innerHTML = `<span>REROLL</span><b>$${rerollCost.toLocaleString()}</b>`;
+    updateRelicAffordability();
+}
+
+function renderOwnedRelics() {
+    ownedRelicsEl.innerHTML = ownedRelics
+        .map((id) => `<div class="ownedRelic rarity-${relics[id].rarity}" data-id="${id}"
+            style="background-image:url('${relicIcon(id)}')"></div>`)
+        .join("");
+}
+
+function updateRelicAffordability() {
+    relicSlotsEl.querySelectorAll(".relicSlot[data-id]").forEach((el) => {
+        el.classList.toggle("affordable", cash >= relics[el.dataset.id].cost);
+    });
+    rerollBtn.classList.toggle("affordable", cash >= rerollCost);
+}
+
+function refreshRelics() {
+    offer = pickRelics(RELIC_SLOTS);
+    relicTimeLeft = REFRESH_SECONDS;
+    renderRelicShop();
+}
+
+function rerollRelics() {
+    if (dead || cash < rerollCost) return;
+    cash -= rerollCost;
+    rerollCost = Math.ceil((rerollCost * 1.5) / 50) * 50;
+    showCash();
+    refreshRelics();
+    tooltip.style.display = "none";
+}
+
+function buyRelic(id) {
+    const relic = relics[id];
+    if (dead || !relic || cash < relic.cost) return;
+
+    cash -= relic.cost;
+    ownedRelics.push(id);
+    offer[offer.indexOf(id)] = null;
+
+    applyRelics();
+    showCash();
+    renderRelicShop();
+    renderOwnedRelics();
+    tooltip.style.display = "none";
+}
+
+relicSlotsEl.addEventListener("click", (event) => {
+    const slot = event.target.closest(".relicSlot[data-id]");
+    if (slot) buyRelic(slot.dataset.id);
+});
+
+rerollBtn.addEventListener("click", rerollRelics);
+
+function formatTime(seconds) {
+    const total = Math.ceil(Math.max(0, seconds));
+    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}s`;
+}
+
+let lastRelicTick = performance.now();
+setInterval(() => {
+    const now = performance.now();
+    const dt = Math.min((now - lastRelicTick) / 1000, 1);
+    lastRelicTick = now;
+    if (dead) return;
+
+    relicTimeLeft -= dt;
+    if (relicTimeLeft <= 0) refreshRelics();
+
+    relicTimerEl.textContent = formatTime(relicTimeLeft);
+    updateRelicAffordability();
+}, 100);
+
+function relicTipHtml(id, owned) {
+    const relic = relics[id];
+    const status = owned ? "Owned" : "$" + relic.cost.toLocaleString();
+    return `<strong>${relic.name}</strong><p>${relic.desc}</p><span>${cap(relic.rarity)} - ${status}</span>`;
+}
+
+function moveTooltip(event) {
+    let left = event.clientX - tooltip.offsetWidth - 16;
+    if (left < 8) left = event.clientX + 16;
+    let top = event.clientY - tooltip.offsetHeight / 2;
+    top = Math.max(8, Math.min(top, window.innerHeight - tooltip.offsetHeight - 8));
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+}
+
+function hookRelicTooltip(container, owned) {
+    container.addEventListener("mouseover", (event) => {
+        const el = event.target.closest("[data-id]");
+        if (!el) {
+            tooltip.style.display = "none";
+            return;
+        }
+        tooltip.innerHTML = relicTipHtml(el.dataset.id, owned);
+        tooltip.style.display = "block";
+    });
+    container.addEventListener("mousemove", moveTooltip);
+    container.addEventListener("mouseleave", () => {
+        tooltip.style.display = "none";
+    });
+}
+
+hookRelicTooltip(relicSlotsEl, false);
+hookRelicTooltip(ownedRelicsEl, true);
+
+refreshRelics();
+renderOwnedRelics();
 
 drawCpu();
