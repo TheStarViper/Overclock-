@@ -143,112 +143,112 @@ const relics = {
         name: "Lucky Penny",
         rarity: "common",
         cost: 3500,
-        desc: "+18% cash per second.",
-        effect: { income: 1.18 },
+        desc: "+12% cash per second.",
+        effect: { income: 1.12 },
     },
 
     deskFan: {
         name: "Desk Fan",
         rarity: "common",
         cost: 4200,
-        desc: "+20% cooling.",
-        effect: { cooling: 1.20 },
+        desc: "+12% cooling.",
+        effect: { cooling: 1.12 },
     },
 
     heatSticker: {
         name: "Heat Sink Sticker",
         rarity: "common",
         cost: 5500,
-        desc: "Generate 15% less heat.",
-        effect: { heat: 0.85 },
+        desc: "Generate 8% less heat.",
+        effect: { heat: 0.92 },
     },
 
     emergencyFuse: {
         name: "Emergency Fuse",
         rarity: "uncommon",
         cost: 12000,
-        desc: "+5 seconds on the shutdown countdown.",
-        effect: { meltdown: 5 },
+        desc: "+2 seconds on the shutdown countdown.",
+        effect: { meltdown: 2 },
     },
 
     peaBag: {
         name: "Frozen Pea Bag",
         rarity: "uncommon",
         cost: 30000,
-        desc: "+35% cooling.",
-        effect: { cooling: 1.35 },
+        desc: "+25% cooling.",
+        effect: { cooling: 1.25 },
     },
 
     goldCalc: {
         name: "Golden Calculator",
         rarity: "uncommon",
         cost: 42000,
-        desc: "+35% cash per second.",
-        effect: { income: 1.35 },
+        desc: "+25% cash per second.",
+        effect: { income: 1.25 },
     },
 
     acUnit: {
         name: "Window AC Unit",
         rarity: "uncommon",
         cost: 65000,
-        desc: "The room is 15°C colder.",
-        effect: { ambient: 15 },
+        desc: "The room is 6° colder.",
+        effect: { ambient: 6 },
     },
 
     goldPins: {
         name: "Gold Plated Pins",
         rarity: "rare",
         cost: 230000,
-        desc: "+60% cash per second, but 8% more heat.",
-        effect: { income: 1.60, heat: 1.08 },
+        desc: "+45% cash per second, but 8% more heat.",
+        effect: { income: 1.45, heat: 1.08 },
     },
 
     stickyNote: {
         name: "Sticky Note",
         rarity: "common",
         cost: 4500,
-        desc: "+3 seconds on the shutdown countdown.",
-        effect: { meltdown: 3 },
+        desc: "+1 second on the shutdown countdown.",
+        effect: { meltdown: 1 },
     },
 
     pocketChange: {
         name: "Pocket Change",
         rarity: "common",
         cost: 2800,
-        desc: "+$75 cash per second and +8% income.",
-        effect: { passive: 75, income: 1.08 },
+        desc: "+$35 cash per second, even at 0 GHz.",
+        effect: { passive: 35 },
     },
 
     eggTimer: {
         name: "Egg Timer",
         rarity: "common",
         cost: 4800,
-        desc: "The relic shop refresh timer is 25% shorter.",
-        effect: { refresh: 0.75 },
+        desc: "The relic shop refreshes 10% faster.",
+        effect: { refresh: 0.9 },
     },
 
     rubberDuck: {
         name: "Rubber Duck",
         rarity: "common",
         cost: 6200,
-        desc: "Survive 10°C hotter before shutdown.",
-        effect: { maxTemp: 10 },
+        desc: "Survive 4° hotter before shutdown.",
+        effect: { maxTemp: 4 },
     },
 
     heatSponge: {
         name: "Heat Sponge",
         rarity: "common",
         cost: 5200,
-        desc: "Temperature changes 35% slower and gain 15% cooling.",
-        effect: { inertia: 0.65, cooling: 1.15 },
+        desc: "Temperature changes 15% slower.",
+        effect: { inertia: 0.85 },
     },
 
     hotSauce: {
         name: "Hot Sauce",
         rarity: "common",
         cost: 4500,
-        desc: "+5% cash per second for every 10°C above 30°C.",
-        effect: { hotIncome: 0.05 },
+        desc: "+2.5% cash per second for every 10° above 30°C.",
+        effect: { hotIncome: 0.025 },
     },
 
     couponBook: {
@@ -271,24 +271,24 @@ const relics = {
         name: "Display Case",
         rarity: "uncommon",
         cost: 55000,
-        desc: "The relic shop offers one less relic slot, but an 80% faster refresh timer",
-        effect: { slots: -1, refresh: 0.20 },
+        desc: "The relic shop offers 1 less relic, but refreshes 10% faster",
+        effect: { slots: -1, refresh: 0.9 },
     },
 
     secondWind: {
         name: "Second Wind",
         rarity: "rare",
         cost: 230000,
-        desc: "Survive one shutdown and increase the temperature limit by 5°C.",
-        effect: { revive: 1, maxTemp: 5 },
+        desc: "Survive one shutdown. It cools you 40° below the limit.",
+        effect: { revive: 1 },
     },
 
     nineLives: {
         name: "Nine Lives",
         rarity: "rare",
         cost: 950000,
-        desc: "Survive three additional shutdowns.",
-        effect: { revive: 3 },
+        desc: "Survive two more shutdowns.",
+        effect: { revive: 2 },
     },
 
     wholesale: {
@@ -303,8 +303,8 @@ const relics = {
         name: "Black Market",
         rarity: "rare",
         cost: 380000,
-        desc: "The relic shop has a 50% shorter refresh timer.",
-        effect: { refresh: 0.50},
+        desc: "The relic shop refreshes 20% faster.",
+        effect: { refresh: 0.8 },
     },
 };
 
@@ -404,7 +404,7 @@ document.getElementById("flip").onclick = () =>
 export let dead = false;
 export let maxGHz = 3.0;
 
-let cash = 650000000;
+let cash = 0;
 let cashMultiplier = 1;
 
 const levels = Object.fromEntries(
