@@ -25,11 +25,6 @@ if (calm) {
 	);
 }
 
-cpu.addEventListener("pointerdown", () => {
-	ripple();
-	hit();
-});
-
 setInterval(() => {
 	const p = ghz / MAX_GHZ;
 
