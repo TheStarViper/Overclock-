@@ -1,4 +1,6 @@
 import { sfx } from "./sfx.mjs";
+import "./vfx.mjs";
+
 for (const id of [
 	"winCountdown", "winCount", "winScreen", "winCash", "winRelics", "winRestart",
 	"startScreen", "startBtn", "gameOver", "finalCash", "finalGhz", "restart",
