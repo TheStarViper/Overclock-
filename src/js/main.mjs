@@ -47,8 +47,6 @@ const shopData = {
 	},
 };
 
-const cpuImg = document.getElementById("cpu");
-
 const descriptions = {
 	"Air Cooling": "A basic fan and heatsink. Enough to keep a stock chip alive.",
 	"120mm AIO":
