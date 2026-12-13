@@ -271,8 +271,8 @@ const relics = {
         name: "Display Case",
         rarity: "uncommon",
         cost: 55000,
-        desc: "The relic shop offers 1 extra relic.",
-        effect: { slots: 1 },
+        desc: "The relic shop offers 1 less relic, but refreshes 10% faster",
+        effect: { slots: -1, refresh: 0.9 },
     },
 
     secondWind: {
@@ -303,8 +303,8 @@ const relics = {
         name: "Black Market",
         rarity: "rare",
         cost: 380000,
-        desc: "The relic shop offers 1 extra relic and refreshes 20% faster.",
-        effect: { slots: 1, refresh: 0.8 },
+        desc: "The relic shop refreshes 20% faster.",
+        effect: { refresh: 0.8 },
     },
 };
 
