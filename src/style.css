@@ -323,13 +323,9 @@ button {
 }
 
 .upgradeRow {
-    display: grid;
-    grid-template-columns: 52px minmax(0, 1fr);
-    grid-template-areas:
-        "icon info"
-        "icon tiers";
+    display: flex;
     align-items: center;
-    gap: 8px 12px;
+    gap: 12px;
     flex-shrink: 0;
     padding: 10px 12px;
 
@@ -355,7 +351,7 @@ button {
 }
 
 .upgradeIcon {
-    grid-area: icon;
+    flex: 0 0 52px;
     height: 52px;
 
     background-color: var(--stone);
@@ -368,7 +364,7 @@ button {
 }
 
 .upgradeInfo {
-    grid-area: info;
+    flex: 0 0 105px;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -396,11 +392,11 @@ button {
 }
 
 .upgradeTiers {
-    grid-area: tiers;
+    flex: 1;
     min-width: 0;
     display: flex;
+    justify-content: flex-end;
     gap: 3px;
-    padding: 0 4px; 
 }
 
 .tier {
