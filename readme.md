@@ -6,9 +6,13 @@ Overclock! is a game made for the [MFG gamblers jam](https://itch.io/jam/the-mfg
 
 ## Game loop
 
-## Design Choices
+- overclocking your cpu higher gives more money
+- with that money you can buy upgrades like better cooling or better cpus
+- higher clock speeds generate more heat, and overheating loses the game
 
-## Challenges
+<!-- ## Design Choices
+
+We made quite  -->
 
 ## Acknowledgements
 
