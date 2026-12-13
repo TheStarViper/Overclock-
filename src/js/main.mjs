@@ -271,8 +271,8 @@ const relics = {
         name: "Display Case",
         rarity: "uncommon",
         cost: 55000,
-        desc: "The relic shop offers 2 additional relics and has a 10% shorter refresh timer.",
-        effect: { slots: 2, refresh: 0.90 },
+        desc: "The relic shop offers one less relic slot, but a 80% faster refresh timer",
+        effect: { slots: -1, refresh: 0.20 },
     },
 
     secondWind: {
@@ -306,7 +306,6 @@ const relics = {
         desc: "The relic shop has a 50% shorter refresh timer.",
         effect: { refresh: 0.50},
     },
-}
 };
 
 const ownedRelics = [];
