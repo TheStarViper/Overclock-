@@ -681,7 +681,7 @@ function moneyPerSecond() {
         earned +
         relicMods.passive +
         cash * relicMods.interest +
-        0.000001
+        BASE_INCOME
     );
 }
 

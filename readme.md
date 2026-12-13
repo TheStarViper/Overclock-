@@ -1,2 +1,22 @@
 # OVERCLOCK!
 
+Overclock! is a game made for the [MFG gamblers jam](https://itch.io/jam/the-mfg-gamblers-jam). The theme for the jam was "Cranked to 11", and our game is about overclocking a cpu to 11Ghz to win! So try it out [here!](https://thestarviper.itch.io/overclock) and dont blow yourself up!
+
+[![Screenshot of Overclock!](./src/assets/banner.png)](https://thestarviper.itch.io/overclock)
+
+## Game loop
+
+## Design Choices
+
+## Challenges
+
+## Acknowledgements
+
+- Thanks to [Arsenic](https://github.com/Arsenic-ATG) for making the
+  [GPU Pixelart](https://www.reddit.com/r/PixelArt/comments/qzcq3w/nvidia_rtx_3090_founders_edition/), we used this design to save Sidd time on asset creation
+
+
+## Contributors
+
+- Sidd ([@ethmarks](https://github.com/sidd12291229)): Game logic, asset creation
+- Andrew ([@TheStarViper](https://github.com/TheStarViper)): Game logic, vfx design

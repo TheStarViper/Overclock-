@@ -6,7 +6,7 @@ const TICK_MS = 2;
 
 const ghzEl = document.getElementById("ghz");
 
-let ghz = 0;
+let ghz = 1;
 let target = 0;
 
 function faster() {
