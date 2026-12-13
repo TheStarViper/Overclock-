@@ -792,7 +792,7 @@ function checkGameOver(dt) {
 		1,
 		Math.max(0, (temperature - warnAt) / (limit - warnAt)),
 	);
-	heatOverlay.style.opacity = heat;
+	updateGlow(heat, winTimer !== null);
 	sfx.overheat(heat);
 
     if (Math.round(temperature) >= limit) {
@@ -863,6 +863,8 @@ setInterval(() => {
 	if (dead || !started) return;
 	cash += moneyPerSecond() * 0.02;
 	updateTemperature(0.02);
+	checkWin(0.02);
+	if (dead) return;
 	checkGameOver(0.02);
 
     showCash();
