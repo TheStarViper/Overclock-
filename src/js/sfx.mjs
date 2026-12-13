@@ -176,6 +176,16 @@ const raw = {
 			tone(660, 0.12, { vol: 0.25, delay: i * 0.3 + 0.15 });
 		}
 	},
+	win() {
+		stopHum();
+		stopSizzle();
+		[523, 659, 784, 1047].forEach((f, i) =>
+			tone(f, 0.25, { type: "triangle", vol: 0.3, delay: i * 0.15 }),
+		);
+		tone(1047, 0.9, { type: "square", vol: 0.2, delay: 0.65 });
+		tone(1319, 0.9, { type: "triangle", vol: 0.25, delay: 0.65 });
+		noise(0.5, { vol: 0.08, freq: 6000, delay: 0.65 });
+	},
 
 	countdown(secondsLeft) {
 		if (secondsLeft === null) {

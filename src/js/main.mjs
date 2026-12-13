@@ -1,5 +1,12 @@
 import { sfx } from "./sfx.mjs";
-
+for (const id of [
+	"winCountdown", "winCount", "winScreen", "winCash", "winRelics", "winRestart",
+	"startScreen", "startBtn", "gameOver", "finalCash", "finalGhz", "restart",
+	"heatOverlay", "meltdownWarning", "meltdownCount", "shopItems", "relicSlots",
+	"ownedRelics", "relicTimer", "rerollBtn", "perSecond", "cpu",
+]) {
+	if (!document.getElementById(id)) console.warn("missing #" + id);
+}
 const shopData = {
 	cooler: {
 		icon: "assets/img/cooler.svg",
@@ -318,7 +325,13 @@ const additive = [
 let relicMods = blankMods();
 let revivesUsed = 0;
 let started = false;
+const WIN_GHZ = 11;
+const WIN_SECONDS = 20;
+let winTimer = null;
+let won = false;
 
+const winCountdown = document.getElementById("winCountdown");
+const winCount = document.getElementById("winCount");
 const price = (cost) => Math.ceil(cost * Math.max(0.3, relicMods.discount));
 
 function applyRelics() {
@@ -576,6 +589,64 @@ function showTemperature() {
 	temperatureEl.textContent = Math.round(temperature);
 }
 
+const GLOW_RED = [200, 30, 30];
+const GLOW_YELLOW = [255, 205, 40];
+const GLOW_ORANGE = [255, 120, 20];
+
+function updateGlow(heat, holding) {
+	let color = GLOW_RED;
+	let strength = heat;
+
+	if (holding) {
+		const t = Math.min(1, heat * 3);
+		color = GLOW_YELLOW.map((c, i) =>
+			Math.round(c + (GLOW_ORANGE[i] - c) * t),
+		);
+		const pulse = 0.55 + 0.15 * Math.sin(performance.now() / 300);
+		strength = Math.max(heat, pulse);
+	}
+
+	heatOverlay.style.setProperty("--glow", color.join(","));
+	heatOverlay.style.opacity = strength;
+}
+
+function checkWin(dt) {
+	if (currentGhz() >= WIN_GHZ) {
+		if (winTimer === null) {
+			winTimer = WIN_SECONDS;
+			winCountdown.hidden = false;
+		}
+
+		winTimer -= dt;
+		winCount.textContent = Math.max(0, winTimer).toFixed(1) + "s";
+
+		if (winTimer <= 0) winGame();
+	} else if (winTimer !== null) {
+		winTimer = null;
+		winCountdown.hidden = true;
+	}
+}
+
+function winGame() {
+	won = true;
+	dead = true;
+	winTimer = null;
+	winCountdown.hidden = true;
+	heatOverlay.classList.remove("flashing");
+	heatOverlay.style.opacity = 0;
+	meltdownWarning.hidden = true;
+
+	sfx.win();
+	document.getElementById("winCash").textContent =
+		"$" + Math.floor(cash).toLocaleString();
+	document.getElementById("winRelics").textContent = ownedRelics.length;
+	document.getElementById("winScreen").hidden = false;
+}
+
+document.getElementById("winRestart").addEventListener("click", () => {
+	location.reload();
+});
+
 function checkGameOver(dt) {
 	const limit = MAX_TEMP + relicMods.maxTemp;
 	const warnAt = WARN_START + relicMods.maxTemp;
@@ -583,7 +654,7 @@ function checkGameOver(dt) {
 		1,
 		Math.max(0, (temperature - warnAt) / (limit - warnAt)),
 	);
-	heatOverlay.style.opacity = heat;
+	updateGlow(heat, winTimer !== null);
 	sfx.overheat(heat);
 
 	if (Math.round(temperature) >= limit) {
@@ -635,6 +706,8 @@ setInterval(() => {
 	if (dead || !started) return;
 	cash += moneyPerSecond() * 0.02;
 	updateTemperature(0.02);
+	checkWin(0.02);
+	if (dead) return;
 	checkGameOver(0.02);
 
 	showCash();

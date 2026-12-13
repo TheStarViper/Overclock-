@@ -454,10 +454,11 @@ button {
     z-index: 50;
     opacity: 0;
     pointer-events: none;
+    --glow: 200, 30, 30;
     background: radial-gradient(
         ellipse at center,
-        rgba(200, 30, 30, 0.2) 0%,
-        rgba(200, 30, 30, 0.85) 100%
+        rgba(var(--glow), 0.2) 0%,
+        rgba(var(--glow), 0.85) 100%
     );
 }
 
@@ -1012,4 +1013,127 @@ button {
         scrollbar-width: thin;
         scrollbar-color: #8a8574 var(--panel-dark);
     }
+}
+
+#winCountdown {
+    position: fixed;
+    top: 16%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    color: #ffe27a;
+    text-align: center;
+    text-shadow: 0 3px 0 var(--edge);
+    pointer-events: none;
+    animation: winBreathe 1.6s ease-in-out infinite;
+}
+
+#winCountdown[hidden] {
+    display: none;
+}
+
+#winCountdown strong {
+    font-size: 2.2rem;
+    letter-spacing: 3px;
+}
+
+#winCountdown span {
+    font-size: 3.4rem;
+    font-weight: 700;
+}
+
+@keyframes winBreathe {
+    0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(0.98); }
+    50%      { opacity: 1;   transform: translateX(-50%) scale(1.04); }
+}
+
+#winScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+
+    background: rgba(15, 26, 26, 0.9);
+    color: #fff;
+    text-align: center;
+    animation: gameOverIn 0.6s ease-out;
+}
+
+#winScreen[hidden] {
+    display: none;
+}
+
+#winScreen h1 {
+    font-size: 5rem;
+    letter-spacing: 4px;
+    color: #ffd23f;
+    text-shadow: 0 5px 0 var(--edge);
+}
+
+#winScreen p {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #9fb0ba;
+}
+
+#winStats {
+    display: flex;
+    gap: 16px;
+    margin: 8px 0;
+}
+
+#winStats div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 170px;
+    padding: 14px 18px;
+
+    background: var(--panel);
+    border: 3px solid var(--edge);
+    border-radius: var(--radius);
+}
+
+#winStats span {
+    font-size: 0.8rem;
+    color: #9fb0ba;
+}
+
+#winStats b {
+    font-size: 1.7rem;
+    color: var(--orange);
+}
+
+.winBtn {
+    padding: 14px 44px;
+
+    background: var(--orange);
+    border: 3px solid var(--edge);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 0 var(--edge);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.winBtn:hover {
+    background: #ffc65c;
+}
+
+.winBtn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--edge);
 }
