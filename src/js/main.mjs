@@ -1,5 +1,6 @@
 import { sfx } from "./sfx.mjs";
 import "./vfx.mjs";
+import "./music.mjs";
 
 for (const id of [
 	"winCountdown", "winCount", "winScreen", "winCash", "winRelics", "winRestart",

@@ -281,3 +281,4 @@ muteBtn.addEventListener("click", () => {
 window.addEventListener("keydown", (event) => {
 	if (event.key.toLowerCase() === "m") toggleMute();
 });
+export const getAudio = () => (ready() ? { ctx, master } : null);

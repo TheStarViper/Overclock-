@@ -18,6 +18,7 @@ We made quite  -->
 
 - Thanks to [Arsenic](https://github.com/Arsenic-ATG) for making the
   [GPU Pixelart](https://www.reddit.com/r/PixelArt/comments/qzcq3w/nvidia_rtx_3090_founders_edition/), we used this design to save Sidd time on asset creation
+- i got da song from youtube studio and they r gonna slime me if i put the song directly in the repo standalone so like ye "Itty Bitty 8 Bit" - Kevin MacLeod
 
 
 ## Contributors
