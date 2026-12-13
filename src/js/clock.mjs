@@ -1,4 +1,4 @@
-import { maxGHz, dead } from "../JS/main.mjs";
+import { maxGHz, dead } from "./main.mjs";
 import { sfx } from "./sfx.mjs";
 
 const STEP = 0.2;

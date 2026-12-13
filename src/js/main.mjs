@@ -390,9 +390,49 @@ function updateAffordability() {
 	});
 }
 
+function floatText(text, x, y) {
+    const el = document.createElement("div");
+    el.className = "floatText";
+    el.textContent = text;
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.addEventListener("animationend", () => el.remove());
+    document.body.appendChild(el);
+}
+
+function replay(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+}
+
+function flyRelic(from, target, id) {
+    const to = target.getBoundingClientRect();
+    const el = document.createElement("div");
+    el.className = "flyingRelic";
+    el.style.backgroundImage = `url('${relicIcon(id)}')`;
+    el.style.left = `${from.left}px`;
+    el.style.top = `${from.top}px`;
+    el.style.width = `${from.width}px`;
+    el.style.height = `${from.width}px`;
+    document.body.appendChild(el);
+
+    target.style.visibility = "hidden";
+    el.animate(
+        [
+            { transform: "translate(0, 0) scale(1)" },
+            { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width})` },
+        ],
+        { duration: 500, easing: "cubic-bezier(.3, .7, .3, 1)" }
+    ).onfinish = () => {
+        el.remove();
+        target.style.visibility = "";
+        target.classList.add("new");
+    };
+}
+
 function buy(key) {
 	if (dead) return;
-	bestGhz = Math.max(bestGhz, currentGhz());
 	const next = shopData[key].items[levels[key]];
 	if (!next) return;
 	const cost = price(next[1]);
@@ -401,6 +441,7 @@ function buy(key) {
 		return;
 	}
 	sfx.buy(levels[key]);
+	const rect = shopItems.querySelector(`.upgradeRow[data-category="${key}"]`).getBoundingClientRect();
 	cash -= cost;
 	cash += cost * relicMods.refund;
 
@@ -415,6 +456,18 @@ function buy(key) {
 	drawCpu();
 
 	showShop();
+	const row = shopItems.querySelector(`.upgradeRow[data-category="${key}"]`);
+	const maxed = levels[key] >= shopData[key].items.length;
+	cpuImg.animate(
+		[{ scale: 1 }, { scale: 1.12, offset: 0.35 }, { scale: 1 }],
+		{ duration: 500, easing: "ease-out" },
+	);
+
+	const tier = row.querySelectorAll(".tier")[levels[key] - 1];
+	if (tier) tier.classList.add("justBought");
+
+	replay(cpuImg, "upgraded");
+	floatText("-$" + cost.toLocaleString(), rect.left + 90, rect.top + 14);
 	showCash();
 	showPerSecond();
 }
@@ -480,9 +533,11 @@ function checkGameOver(dt) {
 		Math.max(0, (temperature - warnAt) / (limit - warnAt)),
 	);
 	heatOverlay.style.opacity = heat;
+	sfx.overheat(heat);
+
 	if (Math.round(temperature) >= limit) {
 		if (meltdown === null) {
-			sfx.overheat(heat);
+			sfx.alarm();
 			meltdown = MELTDOWN_SECONDS + relicMods.meltdown;
 			heatOverlay.classList.add("flashing");
 			meltdownWarning.hidden = false;
@@ -490,10 +545,13 @@ function checkGameOver(dt) {
 
 		meltdown -= dt;
 		meltdownCount.textContent = Math.max(0, meltdown).toFixed(1) + "s";
+		sfx.countdown(meltdown);
 
 		if (meltdown <= 0) {
 			if (revivesUsed < relicMods.revive) {
 				revivesUsed++;
+				sfx.revive();
+				sfx.countdown(null);
 				temperature = limit - 40;
 				meltdown = null;
 				heatOverlay.classList.remove("flashing");
@@ -511,6 +569,7 @@ function checkGameOver(dt) {
 			document.getElementById("gameOver").hidden = false;
 		}
 	} else if (meltdown !== null) {
+		sfx.countdown(null);
 		meltdown = null;
 		heatOverlay.classList.remove("flashing");
 		meltdownWarning.hidden = true;
@@ -670,6 +729,10 @@ function refreshRelics() {
 	offer = pickRelics(RELIC_SLOTS + relicMods.slots);
 	relicTimeLeft = REFRESH_SECONDS * relicMods.refresh;
 	renderRelicShop();
+	relicSlotsEl.querySelectorAll(".relicSlot").forEach((el, i) => {
+		el.style.animationDelay = `${i * 70}ms`;
+		el.classList.add("deal");
+	});
 }
 
 function rerollRelics() {
@@ -697,6 +760,10 @@ function buyRelic(id) {
 
 	const oldRefresh = relicMods.refresh;
 
+	const slotEl = relicSlotsEl.querySelector(`[data-id="${id}"]`);
+	const iconRect = slotEl.querySelector(".relicIcon").getBoundingClientRect();
+	const slotRect = slotEl.getBoundingClientRect();
+
 	cash -= relic.cost;
 	ownedRelics.push(id);
 	offer[offer.indexOf(id)] = null;
@@ -710,6 +777,8 @@ function buyRelic(id) {
 	showPerSecond();
 	renderRelicShop();
 	renderOwnedRelics();
+	flyRelic(iconRect, ownedRelicsEl.lastElementChild, id);
+	floatText("-$" + relic.cost.toLocaleString(), slotRect.left + slotRect.width / 2, slotRect.top);
 	tooltip.style.display = "none";
 }
 
