@@ -793,16 +793,10 @@ document.getElementById("restart").addEventListener("click", () => {
 // MAIN GAME LOOP
 
 setInterval(() => {
-<<<<<<< HEAD
-    if (dead) return;
-
-    bestGhz = Math.max(bestGhz, currentGhz());
-=======
 	if (dead || !started) return;
 	cash += moneyPerSecond() * 0.02;
 	updateTemperature(0.02);
 	checkGameOver(0.02);
->>>>>>> fa420ba7b56298e8afcceb8ac3c9a508b03fd70a
 
     cash += moneyPerSecond() * 0.02;
 
@@ -1148,15 +1142,7 @@ function formatTime(seconds) {
 let lastRelicTick = performance.now();
 
 setInterval(() => {
-<<<<<<< HEAD
     const now = performance.now();
-=======
-	const now = performance.now();
-	const dt = Math.min((now - lastRelicTick) / 1000, 1);
-	lastRelicTick = now;
-	if (dead || !started) return;
-	sfx.hum(currentGhz());
->>>>>>> fa420ba7b56298e8afcceb8ac3c9a508b03fd70a
 
     const dt = Math.min(
         (now - lastRelicTick) / 1000,
@@ -1246,9 +1232,6 @@ hookRelicTooltip(ownedRelicsEl, true);
 refreshRelics();
 renderOwnedRelics();
 
-<<<<<<< HEAD
-drawCpu();
-=======
 drawCpu();
 
 const startScreen = document.getElementById("startScreen");
@@ -1268,4 +1251,3 @@ window.addEventListener(
 	},
 	true,
 );
->>>>>>> fa420ba7b56298e8afcceb8ac3c9a508b03fd70a
