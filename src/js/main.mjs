@@ -45,6 +45,33 @@ const shopData = {
 			["Threadfixer 99999", 200000000, 11.0, 300],
 		],
 	},
+	ram: {
+		icon: "assets/img/ram.svg",
+		items: [
+			["2GB Stick", 1500, 1.1],
+			["8GB Stick", 7000, 1.25],
+			["16GB Kit", 30000, 1.5],
+			["32GB Kit", 150000, 2],
+			["64GB ECC", 600000, 2.75],
+			["128GB Server RAM", 3000000, 3.75],
+			["256GB Server RAM", 8000000, 4.5],
+			["1TB Optane", 15000000, 5.5],
+			["Infinite Memory", 90000000, 8],
+		],
+	},
+	gpu: {
+		icon: "assets/img/gpu.svg",
+		items: [
+			["Integrated Graphics", 5000, 1.2, 1.1],
+			["Used GTX", 25000, 1.5, 1.2],
+			["Midrange Card", 100000, 2, 1.35],
+			["Enthusiast Card", 450000, 2.6, 1.5],
+			["Dual GPU", 2000000, 3.4, 1.7],
+			["Workstation GPU", 9000000, 4.3, 1.9],
+			["Liquid-Cooled Titan", 45000000, 5.2, 2.05],
+			["Black Hole GPU", 250000000, 6, 2.2],
+		],
+	},
 };
 
 const descriptions = {
@@ -84,6 +111,25 @@ const descriptions = {
 	"Threadfixer 8000": "Pushes clocks into places silicon wasn't meant for.",
 	"Threadfixer 9000": "Nearly the end for conventional chips.",
 	"Threadfixer 99999": "The final CPU.",
+
+	"2GB Stick": "A little extra memory. Cash x1.1.",
+	"8GB Stick": "Enough room to multitask. Cash x1.25.",
+	"16GB Kit": "Dual channel memory. Cash x1.5.",
+	"32GB Kit": "Never closes a tab again. Cash x2.",
+	"64GB ECC": "Error-correcting memory for serious work. Cash x2.75.",
+	"128GB Server RAM": "Built for data centers. Cash x3.75.",
+	"256GB Server RAM": "Built for data centers. Cash x4.5.",
+	"1TB Optane": "AI RAM. Cash x5.5.",
+	"Infinite Memory": "Remembers everything, forever. Cash x8.",
+
+	"Integrated Graphics": "Shares the CPU's die. Cash x1.2, heat x1.1.",
+	"Used GTX": "Survived a crypto farm. Cash x1.5, heat x1.2.",
+	"Midrange Card": "Solid and affordable. Cash x2, heat x1.35.",
+	"Enthusiast Card": "Three fans. Cash x2.6, heat x1.5.",
+	"Dual GPU": "Two very hot cards. Cash x3.4, heat x1.7.",
+	"Workstation GPU": "Built to render all night. Cash x4.3, heat x1.9.",
+	"Liquid-Cooled Titan": "Liquid cooled monsta. Cash x5.2, heat x2.05.",
+	"Black Hole GPU": "Swallows power, light and your cooling budget. Cash x6, heat x2.2.",
 };
 
 const relics = {
@@ -481,11 +527,16 @@ shopItems.addEventListener("click", (event) => {
 
 const perSecondEl = document.getElementById("perSecond");
 
+const statOf = (key, none, index = 2) =>
+	levels[key] > 0 ? shopData[key].items[levels[key] - 1][index] : none;
+
 function moneyPerSecond() {
 	const ghz = parseFloat(document.getElementById("ghz").textContent) || 0;
 	const hot =
 		1 + (relicMods.hotIncome * Math.max(0, temperature - AMBIENT)) / 10;
-	const earned = ghz * ghz * cashMultiplier * relicMods.income * hot * 25;
+	const earned =
+		ghz * ghz * cashMultiplier * statOf("ram", 1) * statOf("gpu", 1) *
+		relicMods.income * hot * 25;
 	return Math.floor(
 		earned + relicMods.passive + cash * relicMods.interest + 0.000001,
 	);
@@ -512,7 +563,8 @@ function currentCooling() {
 }
 
 function updateTemperature(dt) {
-	const heat = currentGhz() ** 2 * HEAT_PER_GHZ2 * relicMods.heat;
+	const heat =
+		currentGhz() ** 2 * HEAT_PER_GHZ2 * relicMods.heat * statOf("gpu", 1, 3);
 	const target = AMBIENT - relicMods.ambient + heat / currentCooling();
 	temperature +=
 		(target - temperature) *
