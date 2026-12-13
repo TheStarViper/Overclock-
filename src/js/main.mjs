@@ -339,6 +339,7 @@ const additive = [
 
 let relicMods = blankMods();
 let revivesUsed = 0;
+let started = false;
 
 const price = (cost) =>
     Math.ceil(cost * Math.max(0.6, relicMods.discount));
@@ -792,9 +793,16 @@ document.getElementById("restart").addEventListener("click", () => {
 // MAIN GAME LOOP
 
 setInterval(() => {
+<<<<<<< HEAD
     if (dead) return;
 
     bestGhz = Math.max(bestGhz, currentGhz());
+=======
+	if (dead || !started) return;
+	cash += moneyPerSecond() * 0.02;
+	updateTemperature(0.02);
+	checkGameOver(0.02);
+>>>>>>> fa420ba7b56298e8afcceb8ac3c9a508b03fd70a
 
     cash += moneyPerSecond() * 0.02;
 
@@ -1140,7 +1148,15 @@ function formatTime(seconds) {
 let lastRelicTick = performance.now();
 
 setInterval(() => {
+<<<<<<< HEAD
     const now = performance.now();
+=======
+	const now = performance.now();
+	const dt = Math.min((now - lastRelicTick) / 1000, 1);
+	lastRelicTick = now;
+	if (dead || !started) return;
+	sfx.hum(currentGhz());
+>>>>>>> fa420ba7b56298e8afcceb8ac3c9a508b03fd70a
 
     const dt = Math.min(
         (now - lastRelicTick) / 1000,
@@ -1230,4 +1246,26 @@ hookRelicTooltip(ownedRelicsEl, true);
 refreshRelics();
 renderOwnedRelics();
 
+<<<<<<< HEAD
 drawCpu();
+=======
+drawCpu();
+
+const startScreen = document.getElementById("startScreen");
+
+document.getElementById("startBtn").addEventListener("click", () => {
+	started = true;
+	startScreen.classList.add("leaving");
+	setTimeout(() => (startScreen.hidden = true), 400);
+});
+
+window.addEventListener(
+	"keydown",
+	(event) => {
+		if (!started && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+			event.stopPropagation();
+		}
+	},
+	true,
+);
+>>>>>>> fa420ba7b56298e8afcceb8ac3c9a508b03fd70a

@@ -893,3 +893,123 @@ button {
         animation: none;
     }
 }
+
+#startScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+
+    background: rgba(15, 26, 26, 0.88);
+    color: #fff;
+    text-align: center;
+    animation: gameOverIn 0.6s ease-out;
+    transition: opacity 0.4s ease;
+}
+
+#startScreen[hidden] {
+    display: none;
+}
+
+#startScreen.leaving {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#startScreen h1 {
+    font-size: 5rem;
+    letter-spacing: 4px;
+    color: var(--orange);
+    text-shadow: 0 5px 0 var(--edge);
+}
+
+#startScreen p {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #9fb0ba;
+}
+
+#howTo {
+    display: flex;
+    gap: 16px;
+    margin: 8px 0;
+}
+
+#howTo div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 200px;
+    padding: 14px 18px;
+
+    background: var(--panel);
+    border: 3px solid var(--edge);
+    border-radius: var(--radius);
+}
+
+#howTo span {
+    font-size: 0.8rem;
+    color: #9fb0ba;
+}
+
+#howTo b {
+    font-size: 1.1rem;
+    line-height: 1.2;
+    color: var(--orange);
+}
+
+#startBtn {
+    padding: 14px 44px;
+
+    background: var(--orange);
+    border: 3px solid var(--edge);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 0 var(--edge);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#startBtn:hover {
+    background: #ffc65c;
+}
+
+#startBtn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--edge);
+}
+
+
+#shopItems::-webkit-scrollbar {
+    width: 14px;
+}
+
+#shopItems::-webkit-scrollbar-track {
+    background: var(--panel-dark);
+    border: 3px solid var(--edge);
+    border-radius: var(--radius);
+}
+
+#shopItems::-webkit-scrollbar-thumb {
+    background: #8a8574;
+    border: 3px solid var(--edge);
+    border-radius: var(--radius);
+}
+
+#shopItems::-webkit-scrollbar-thumb:hover {
+    background: var(--orange);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    #shopItems {
+        scrollbar-width: thin;
+        scrollbar-color: #8a8574 var(--panel-dark);
+    }
+}
