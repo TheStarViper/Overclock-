@@ -404,7 +404,7 @@ document.getElementById("flip").onclick = () =>
 export let dead = false;
 export let maxGHz = 3.0;
 
-let cash = 651322311230;
+let cash = 10000000000000;
 let cashMultiplier = 1;
 
 const levels = Object.fromEntries(
