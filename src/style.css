@@ -1169,3 +1169,45 @@ button {
     color: var(--orange);
     font-variant-numeric: tabular-nums;
 }
+
+body {
+    overflow: hidden;
+}
+
+#ghzDisplay h1,
+#statsDisplay h2,
+#stopwatch b {
+    text-shadow:
+        calc(var(--split, 0px) * -1) 0 rgba(255, 0, 60, 0.85),
+        var(--split, 0px) 0 rgba(0, 220, 255, 0.85);
+}
+
+#glitchLayer {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+}
+
+#glitchLayer .scan {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.3) 0 1px,
+        transparent 1px 3px
+    );
+}
+
+#glitchLayer .glitchBar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    backdrop-filter: invert(1) hue-rotate(var(--h, 90deg)) saturate(2);
+}
+
+#glitchLayer .glitchBar.colored {
+    backdrop-filter: none;
+    mix-blend-mode: screen;
+}
