@@ -317,6 +317,7 @@ const additive = [
 
 let relicMods = blankMods();
 let revivesUsed = 0;
+let started = false;
 
 const price = (cost) => Math.ceil(cost * Math.max(0.3, relicMods.discount));
 
@@ -631,8 +632,7 @@ document.getElementById("restart").addEventListener("click", () => {
 });
 
 setInterval(() => {
-	if (dead) return;
-
+	if (dead || !started) return;
 	cash += moneyPerSecond() * 0.02;
 	updateTemperature(0.02);
 	checkGameOver(0.02);
@@ -849,7 +849,7 @@ setInterval(() => {
 	const now = performance.now();
 	const dt = Math.min((now - lastRelicTick) / 1000, 1);
 	lastRelicTick = now;
-	if (dead) return;
+	if (dead || !started) return;
 	sfx.hum(currentGhz());
 
 	relicTimeLeft -= dt;
@@ -903,3 +903,21 @@ refreshRelics();
 renderOwnedRelics();
 
 drawCpu();
+
+const startScreen = document.getElementById("startScreen");
+
+document.getElementById("startBtn").addEventListener("click", () => {
+	started = true;
+	startScreen.classList.add("leaving");
+	setTimeout(() => (startScreen.hidden = true), 400);
+});
+
+window.addEventListener(
+	"keydown",
+	(event) => {
+		if (!started && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+			event.stopPropagation();
+		}
+	},
+	true,
+);
