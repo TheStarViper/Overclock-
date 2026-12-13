@@ -271,7 +271,7 @@ const relics = {
         name: "Display Case",
         rarity: "uncommon",
         cost: 55000,
-        desc: "The relic shop offers one less relic slot, but a 80% faster refresh timer",
+        desc: "The relic shop offers one less relic slot, but an 80% faster refresh timer",
         effect: { slots: -1, refresh: 0.20 },
     },
 
