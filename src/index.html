@@ -11,6 +11,10 @@
     <img id="CPUbg" src="assets/img/shine.svg" draggable="false">
 
     <main id="game">
+        <div id="stopwatch">
+            <span>TIME</span>
+            <b id="stopwatchTime">00:00.0</b>
+        </div>
 
         <div id="ghzDisplay">
             <h1><span id="ghz">0</span> GHz</h1>
@@ -99,12 +103,13 @@
 
         <div id="winStats">
             <div><span>Final cash</span><b id="winCash">$0</b></div>
+            <div><span>Final time</span><b id="winTime">0s</b></div>
             <div><span>Relics collected</span><b id="winRelics">0</b></div>
         </div>
 
         <button class="winBtn" id="winRestart">Play again</button>
     </div>
-    
+
     <script type="module" src="js/main.mjs"></script>
     <script type="module" src="js/clock.mjs"></script>
     <script type="module" src="js/effects.mjs"></script>

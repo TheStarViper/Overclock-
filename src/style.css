@@ -71,13 +71,13 @@ button {
 
 #game {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr) minmax(0, 2fr);
+    grid-template-columns: 1fr 1fr 1fr 2.5fr;
     grid-template-rows: 90px minmax(0, 1fr) 100px;
 
     grid-template-areas:
-        "ghz ghz stats"
-        "cpu cpu shop"
-        "controls controls shop";
+        "time ghz ghz stats"
+        "cpu cpu cpu shop"
+        "controls controls controls shop";
 
     height: 100vh;
     height: 100dvh;
@@ -1136,4 +1136,32 @@ button {
 .winBtn:active {
     transform: translateY(4px);
     box-shadow: 0 2px 0 var(--edge);
+}
+
+#stopwatch {
+    grid-area: time;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+
+    background: var(--panel);
+    border: 3px solid var(--edge);
+    border-radius: 12px;
+    box-shadow: 0 6px 0 var(--edge);
+    color: #fff;
+}
+
+#stopwatch span {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #9fb0ba;
+}
+
+#stopwatch b {
+    font-size: 1.7rem;
+    color: var(--orange);
+    font-variant-numeric: tabular-nums;
 }

@@ -404,7 +404,7 @@ document.getElementById("flip").onclick = () =>
 export let dead = false;
 export let maxGHz = 3.0;
 
-let cash = 650;
+let cash = 651322311230;
 let cashMultiplier = 1;
 
 const levels = Object.fromEntries(
@@ -777,6 +777,7 @@ function winGame() {
 	sfx.win();
 	document.getElementById("winCash").textContent =
 		"$" + Math.floor(cash).toLocaleString();
+	document.getElementById("winTime").textContent = formatStopwatch(elapsed);
 	document.getElementById("winRelics").textContent = ownedRelics.length;
 	document.getElementById("winScreen").hidden = false;
 }
@@ -1315,3 +1316,25 @@ window.addEventListener(
 	},
 	true,
 );
+
+
+const stopwatchEl = document.getElementById("stopwatchTime");
+let elapsed = 0;
+let lastWatch = performance.now();
+
+function formatStopwatch(seconds) {
+	const m = Math.floor(seconds / 60);
+	const s = Math.floor(seconds % 60);
+	const tenth = Math.floor((seconds * 10) % 10);
+	return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${tenth}`;
+}
+
+setInterval(() => {
+	const now = performance.now();
+	const dt = Math.min((now - lastWatch) / 1000, 1);
+	lastWatch = now;
+	if (dead || !started) return;
+
+	elapsed += dt;
+	stopwatchEl.textContent = formatStopwatch(elapsed);
+}, 50);
